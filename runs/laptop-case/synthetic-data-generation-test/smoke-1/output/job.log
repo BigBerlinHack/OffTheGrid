@@ -1,0 +1,25 @@
+2026-11-28 15:53:55Z WARNING  train: 3 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 15:53:55Z INFO     train: 3 rows give 3 turn-by-turn examples.
+2026/11/28 15:53:55 INFO mlflow.tracking.fluent: Experiment with name '421ed69b-ed28-469d-9cd0-9cd7d32e7e9e' does not exist. Creating a new experiment.
+2026-11-28 15:53:55Z WARNING  synthgen.num_positive_exemplars_per_generation is 1 but the training set holds 0 rows; using 0.
+2026-11-28 15:53:55Z INFO     Dedup: 0 unique traces
+2026-11-28 15:53:55Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 15:53:55Z INFO     Generating 128 synthetic test rows for question-answering from 0 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 15:53:55Z INFO     Storing intermediate base/valid generation batches in /tmp/tmpsezqm57r/output/intermediate
+2026-11-28 15:53:55Z WARNING  Initializing SeedExamplesBlock, but no seed data was provided and nothing will be rendered.
+2026-11-28 15:54:26Z INFO     Synthetic example LLM validation: 34/35 accepted
+2026-11-28 15:54:26Z INFO     Iteration 0, generated 34 examples.
+2026-11-28 15:54:43Z INFO     Synthetic example LLM validation: 20/25 accepted
+2026-11-28 15:54:43Z INFO     Iteration 1, generated 54 examples.
+2026-11-28 15:55:01Z INFO     Synthetic example LLM validation: 13/18 accepted
+2026-11-28 15:55:01Z INFO     Iteration 2, generated 67 examples.
+2026-11-28 15:55:20Z INFO     Synthetic example LLM validation: 27/28 accepted
+2026-11-28 15:55:20Z INFO     Iteration 3, generated 94 examples.
+2026-11-28 15:55:44Z INFO     Synthetic example LLM validation: 27/31 accepted
+2026-11-28 15:55:44Z INFO     Iteration 4, generated 121 examples.
+2026-11-28 15:56:30Z INFO     Synthetic example LLM validation: 31/40 accepted
+2026-11-28 15:56:30Z INFO     Iteration 5, generated 152 examples.
+2026-11-28 15:56:30Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+

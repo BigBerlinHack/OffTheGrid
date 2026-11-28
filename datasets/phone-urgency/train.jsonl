@@ -1,0 +1,3 @@
+{"messages": [{"role": "user", "content": "Frau K., 3. OG, kommt nicht die Treppe runter, Wasser im Keller steigt, sagt sie ist schwindelig"}, {"role": "assistant", "content": "critical"}]}
+{"messages": [{"role": "user", "content": "Ehepaar im EG, alles ok, brauchen nur Wasser"}, {"role": "assistant", "content": "medium"}]}
+{"messages": [{"role": "user", "content": "old man 2nd floor not answering, neighbour says he lives alone, curtains shut since yesterday"}, {"role": "assistant", "content": "high"}]}

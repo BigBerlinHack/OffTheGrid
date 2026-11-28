@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3
+# local model files (download, merge, convert)
+my-model*/
+*-merged/
+*.gguf
+*.tar
+*.safetensors

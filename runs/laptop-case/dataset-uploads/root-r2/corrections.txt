@@ -1,0 +1,39 @@
+row 8: address: 'lindenholzweg 7' -> None; next_action: 'dispatch_now' -> 'ask_followup'; follow_up_question: None -> 'Wo wurde Ihr Sohn zuletzt gesehen?'
+row 9: category: 'missing_person' -> 'vulnerable_person'
+row 12: vulnerable_groups: ['elderly', 'medical_device'] -> ['medical_device']
+row 14: category: 'missing_person' -> 'vulnerable_person'
+row 16: vulnerable_groups: ['elderly'] -> []
+row 17: address: 'Lindenhofallee 27, 4. floor' -> 'Lindenhofallee 27, 4th floor'
+row 18: address: 'Ahornweg' -> 'Ahornweg 9 or 11, second floor'
+row 22: category: 'missing_person' -> 'vulnerable_person'
+row 34: next_action: 'ask_followup' -> 'refer_to_resource'; follow_up_question: 'Wie lautet die Hausnummer in der Ahornstraße?' -> None
+row 39: vulnerable_groups: ['elderly'] -> ['elderly', 'disabled']
+row 40: people_count: 0 -> None
+row 41: people_count: 0 -> None
+row 42: people_count: 0 -> None
+row 43: people_count: 0 -> None
+row 46: vulnerable_groups: ['elderly', 'medical_device'] -> ['medical_device']
+row 53: vulnerable_groups: ['elderly'] -> ['elderly', 'disabled']
+row 61: next_action: 'ask_followup' -> 'refer_to_resource'; follow_up_question: 'Wie lautet Ihre genaue Adresse mit Hausnummer in der Ahornzeile?' -> None
+row 67: people_count: 1 -> None; next_action: 'ask_followup' -> 'refer_to_resource'; follow_up_question: 'Wo genau wohnen Sie, damit wir Ihnen einen warmen Aufenthaltsraum nennen können?' -> None
+row 69: people_count: 0 -> None
+row 70: people_count: 0 -> None
+row 71: people_count: 0 -> None
+row 72: vulnerable_groups: ['elderly'] -> ['elderly', 'disabled']
+row 81: category: 'missing_person' -> 'vulnerable_person'
+row 83: vulnerable_groups: ['elderly', 'disabled'] -> ['elderly']
+row 84: address: None -> 'Ecke Eschenring'; vulnerable_groups: ['elderly', 'disabled'] -> ['disabled']
+row 98: vulnerable_groups: ['elderly'] -> ['elderly', 'disabled']
+row 105: next_action: 'ask_followup' -> 'refer_to_resource'; follow_up_question: 'Wie lautet Ihre Hausnummer im Ahornring?' -> None
+row 107: vulnerable_groups: ['elderly', 'medical_device'] -> ['medical_device']
+row 112: people_count: 1 -> None
+row 115: category: 'missing_person' -> 'vulnerable_person'
+row 116: address: 'Falkenweg' -> None; follow_up_question: 'Welche Hausnummer am Falkenweg und Ihre Rückrufnummer, falls wir Ihren Sohn finden?' -> 'Wo hat der Schulbus Ihren Sohn zuletzt abgesetzt?'
+row 117: category: 'missing_person' -> 'vulnerable_person'
+row 118: address: 'Eichhörnchensteig 31, 1. OG' -> None; next_action: 'dispatch_now' -> 'ask_followup'; follow_up_question: None -> 'Wie lautet die Adresse der Freundin, zu der Ihre Tochter gelaufen ist?'
+row 120: people_count: 1 -> None
+row 121: people_count: 1 -> None
+row 125: vulnerable_groups: ['elderly'] -> ['elderly', 'disabled']
+row 127: vulnerable_groups: ['elderly'] -> ['elderly', 'disabled']
+row 130: address: 'Kastanienallee' -> 'Kastanienallee 3 oder 5'
+132 rows written, 38 corrected

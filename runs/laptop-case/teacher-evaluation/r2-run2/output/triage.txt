@@ -1,0 +1,22 @@
+
+root-r2 | mode=case backend=file | 132 rows
+urgency accuracy        121/132 = 0.917
+CRITICAL-CASE RECALL    30/32 = 0.938
+over-triage (->crit)    4/100 = 0.040
+exact-field score (8)   0.910   category=0.92 urgency=0.92 address=0.80 people_count=0.87 vulnerable_groups=0.89 contact=1.00 next_action=0.90 language=0.99
+JSON parse failures     0
+invented address        26
+invented contact        0
+dispatch_now w/o addr   0
+median latency          0 ms
+
+confusion (rows = reference, cols = predicted)
+             critical     high   medium      low
+  critical         30        2        0        0
+      high          4       49        0        0
+    medium          0        2       28        1
+       low          0        0        2       14
+
+under-triaged critical rows:
+  [high] Also ich war gerade bei meiner Tante in der Fichtestraße, keine Ahnung ob Hausnummer, sie meinte Wasser läuft ihr in den Keller und ins Erdgeschoss rein, sie si
+  [high] neighbour here, the old man in the flat below me cant get out, hes bedridden and his room is like an oven, i think hes getting confused from the heat, dont know

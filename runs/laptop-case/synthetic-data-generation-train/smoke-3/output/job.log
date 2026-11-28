@@ -1,0 +1,25 @@
+2026-11-28 17:13:54Z WARNING  train: 3 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 17:13:54Z WARNING  test: 132 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 17:13:54Z INFO     train: 3 rows give 3 turn-by-turn examples.
+2026-11-28 17:13:54Z INFO     test: 132 rows give 132 turn-by-turn examples.
+2026/11/28 17:13:54 INFO mlflow.tracking.fluent: Experiment with name '421ed69b-ed28-469d-9cd0-9cd7d32e7e9e' does not exist. Creating a new experiment.
+2026-11-28 17:13:55Z INFO     Dedup: 0 unique traces
+2026-11-28 17:13:55Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 17:13:55Z INFO     Generating 128 synthetic train rows for question-answering from 3 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 17:13:55Z INFO     Storing intermediate base/valid generation batches in /tmp/tmpwoftj9w8/output/intermediate
+2026-11-28 17:14:22Z INFO     Synthetic example LLM validation: 22/25 accepted
+2026-11-28 17:14:22Z INFO     Iteration 0, generated 22 examples.
+2026-11-28 17:14:54Z INFO     Synthetic example LLM validation: 22/29 accepted
+2026-11-28 17:14:54Z INFO     Iteration 1, generated 44 examples.
+2026-11-28 17:15:19Z INFO     Synthetic example LLM validation: 19/26 accepted
+2026-11-28 17:15:19Z INFO     Iteration 2, generated 63 examples.
+2026-11-28 17:15:40Z INFO     Synthetic example LLM validation: 31/38 accepted
+2026-11-28 17:15:40Z INFO     Iteration 3, generated 94 examples.
+2026-11-28 17:16:08Z INFO     Synthetic example LLM validation: 20/28 accepted
+2026-11-28 17:16:08Z INFO     Iteration 4, generated 114 examples.
+2026-11-28 17:16:26Z INFO     Synthetic example LLM validation: 31/39 accepted
+2026-11-28 17:16:26Z INFO     Iteration 5, generated 145 examples.
+2026-11-28 17:16:27Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+

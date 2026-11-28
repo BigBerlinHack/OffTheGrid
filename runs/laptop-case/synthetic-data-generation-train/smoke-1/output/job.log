@@ -1,0 +1,21 @@
+2026-11-28 17:01:44Z WARNING  train: 3 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 17:01:44Z WARNING  test: 132 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 17:01:44Z INFO     train: 3 rows give 3 turn-by-turn examples.
+2026-11-28 17:01:44Z INFO     test: 132 rows give 132 turn-by-turn examples.
+2026/11/28 17:01:45 INFO mlflow.tracking.fluent: Experiment with name '421ed69b-ed28-469d-9cd0-9cd7d32e7e9e' does not exist. Creating a new experiment.
+2026-11-28 17:01:45Z INFO     Dedup: 0 unique traces
+2026-11-28 17:01:45Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 17:01:45Z INFO     Generating 128 synthetic train rows for question-answering from 3 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 17:01:45Z INFO     Storing intermediate base/valid generation batches in /tmp/tmp6geovq4u/output/intermediate
+2026-11-28 17:02:22Z INFO     Synthetic example LLM validation: 41/51 accepted
+2026-11-28 17:02:22Z INFO     Iteration 0, generated 41 examples.
+2026-11-28 17:02:41Z INFO     Synthetic example LLM validation: 27/38 accepted
+2026-11-28 17:02:41Z INFO     Iteration 1, generated 68 examples.
+2026-11-28 17:03:04Z INFO     Synthetic example LLM validation: 41/52 accepted
+2026-11-28 17:03:04Z INFO     Iteration 2, generated 109 examples.
+2026-11-28 17:03:26Z INFO     Synthetic example LLM validation: 49/59 accepted
+2026-11-28 17:03:26Z INFO     Iteration 3, generated 158 examples.
+2026-11-28 17:03:26Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+

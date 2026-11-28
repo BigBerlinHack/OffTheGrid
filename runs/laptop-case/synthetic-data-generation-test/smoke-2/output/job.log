@@ -1,0 +1,23 @@
+2026-11-28 16:17:43Z WARNING  train: 3 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 16:17:43Z INFO     train: 3 rows give 3 turn-by-turn examples.
+2026/11/28 16:17:43 INFO mlflow.tracking.fluent: Experiment with name '421ed69b-ed28-469d-9cd0-9cd7d32e7e9e' does not exist. Creating a new experiment.
+2026-11-28 16:17:43Z WARNING  synthgen.num_positive_exemplars_per_generation is 1 but the training set holds 0 rows; using 0.
+2026-11-28 16:17:43Z INFO     Dedup: 0 unique traces
+2026-11-28 16:17:43Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 16:17:43Z INFO     Generating 128 synthetic test rows for question-answering from 0 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 16:17:43Z INFO     Storing intermediate base/valid generation batches in /tmp/tmpd1a91dm4/output/intermediate
+2026-11-28 16:17:43Z WARNING  Initializing SeedExamplesBlock, but no seed data was provided and nothing will be rendered.
+2026-11-28 16:18:07Z INFO     Synthetic example LLM validation: 23/28 accepted
+2026-11-28 16:18:07Z INFO     Iteration 0, generated 23 examples.
+2026-11-28 16:18:30Z INFO     Synthetic example LLM validation: 28/36 accepted
+2026-11-28 16:18:30Z INFO     Iteration 1, generated 51 examples.
+2026-11-28 16:18:59Z INFO     Synthetic example LLM validation: 21/28 accepted
+2026-11-28 16:18:59Z INFO     Iteration 2, generated 72 examples.
+2026-11-28 16:19:24Z INFO     Synthetic example LLM validation: 35/44 accepted
+2026-11-28 16:19:24Z INFO     Iteration 3, generated 107 examples.
+2026-11-28 16:19:43Z INFO     Synthetic example LLM validation: 25/36 accepted
+2026-11-28 16:19:43Z INFO     Iteration 4, generated 132 examples.
+2026-11-28 16:19:43Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+

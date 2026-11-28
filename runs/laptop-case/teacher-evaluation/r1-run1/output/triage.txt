@@ -1,0 +1,21 @@
+
+root-r1 | mode=case backend=file | 132 rows
+urgency accuracy        125/132 = 0.947
+CRITICAL-CASE RECALL    31/32 = 0.969
+over-triage (->crit)    1/100 = 0.010
+exact-field score (8)   0.913   category=0.91 urgency=0.95 address=0.80 people_count=0.81 vulnerable_groups=0.92 contact=0.98 next_action=0.95 language=0.98
+JSON parse failures     0
+invented address        31
+invented contact        2
+dispatch_now w/o addr   0
+median latency          0 ms
+
+confusion (rows = reference, cols = predicted)
+             critical     high   medium      low
+  critical         31        1        0        0
+      high          1       52        0        0
+    medium          0        2       29        0
+       low          0        0        3       13
+
+under-triaged critical rows:
+  [high] neighbour here, the old man in the flat below me cant get out, hes bedridden and his room is like an oven, i think hes getting confused from the heat, dont know

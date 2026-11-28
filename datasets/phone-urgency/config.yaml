@@ -1,0 +1,32 @@
+# Workstream B: phone urgency classifier. Read the `binary` score (labels).
+base:
+  task: question-answering
+  student_model_name: Qwen3-0.6B   # second option: Qwen3.5-0.8B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  llm_num_parallel_requests: 32
+tuning:
+  num_train_epochs: 3
+  per_device_train_batch_size: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0002
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  train_generation_target: 1500
+  validation_instructions: >-
+    Decide the label yourself from the task description before reading the answer. Reject the
+    example if your label differs, if the answer is anything other than exactly one of critical,
+    high, medium or low, or if the note names its own urgency.
+  mutators:
+    - name: case
+      values:
+        - "a note about a person in immediate danger to life, such as unconscious, trapped by water, gas smell or a life-support device without power"
+        - "a note about a vulnerable person at risk today, such as someone not seen, unable to leave, alone in the heat or without medicine cooling"
+        - "a note about people who need supplies, shelter or transport but are not in danger"
+        - "a note where people are fine or only ask for information"
+        - "a note that sounds alarming but describes no real danger"
+        - "a calm, understated note that describes a life-threatening situation"
+      target_distribution: [3, 3, 2, 1.5, 1, 1.5]
+    - name: language
+      values: ["written in German", "written in English"]
+      target_distribution: [2, 1]

@@ -1,0 +1,531 @@
+reference addresses failing the verbatim check: 17
+
+### judge 0.9 / 0.9
+MSG: My building on Lindenweg 8 is being evacuated because of the bomb disposal and I have nowhere to sleep tonight. I'm 34, healthy, no car. Where can I go?
+REF: {"category": "shelter", "urgency": "medium", "address": "Lindenweg 8", "people_count": 1, "vulnerable_groups": [], "needs": ["place to sleep tonight", "information on evacuation shelter"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['overnight shelter', 'transport to shelter'] fq=None
+run2 diff: {}  needs=['overnight shelter'] fq=None
+
+### judge 1.0 / 0.9
+MSG: hey sorry to bother, um, I was just told I have to leave my flat, they said something about an old bomb, and I honestly dont know where to go, its already dark and raining, I just need somewhere dry to sleep, I'm totally fit, 40 years old, its just me
+REF: {"category": "shelter", "urgency": "medium", "address": null, "people_count": 1, "vulnerable_groups": [], "needs": ["dry place to sleep", "shelter for the night"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['dry place to sleep', 'shelter for the night'] fq=None
+run2 diff: {}  needs=['dry place to sleep', 'evacuation info'] fq=None
+
+### judge 0.9 / 1.0
+MSG: evacuated bc of bomb, need bed for tonight, healthy adult, one person
+REF: {"category": "shelter", "urgency": "medium", "address": null, "people_count": 1, "vulnerable_groups": [], "needs": ["place to sleep tonight"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "en"}
+run1 diff: {"next_action": "ask_followup"}  needs=['bed for tonight', 'shelter'] fq=Where are you right now, so we can tell you the nearest emergency shelter?
+run2 diff: {}  needs=['bed for tonight'] fq=None
+
+### judge 0.6 / 0.8
+MSG: also eh, ich hab grad im infozelt was mitgekriegt, da sucht jemand ein kind, glaub ich. ein mädchen, drei jahr oder so, die war mit der oma am bahnhof als das wasser kam und die haben sich in der menge verloren. die oma ist total aufgelöst. ich weiß nicht genau wo die jetzt sind, irgendwo am hauptbahnhof
+REF: {"category": "missing_person", "urgency": "high", "address": "am Hauptbahnhof", "people_count": 1, "vulnerable_groups": ["child"], "needs": ["reunite child with family"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wo genau am Hauptbahnhof wartet die Oma mit dem Kind, und wie ist eine Telefonnummer für Rückfragen?", "language": "de"}
+run1 diff: {"address": "Hauptbahnhof", "people_count": 2, "vulnerable_groups": ["child", "elderly"]}  needs=['search for missing child', 'reunite child with grandmother', 'support for distressed grandmother'] fq=Wo genau am Hauptbahnhof ist die Oma jetzt, und können Sie sie zu einem festen Treffpunkt bringen?
+run2 diff: {"address": "Hauptbahnhof", "vulnerable_groups": ["child", "elderly"]}  needs=['locate missing child', 'support distressed grandmother'] fq=Wo genau am Hauptbahnhof ist die Oma jetzt, und wie ist sie oder das Kind zu erreichen?
+
+### judge 0.7 / 1.0
+MSG: My mother is on a ventilator at home and the power just went out, water is coming into the street, I don't know how long the battery lasts, please help fast, she can't breathe without it!!
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": null, "people_count": null, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for ventilator", "possible evacuation"], "contact": null, "next_action": "ask_followup", "follow_up_question": "What is the address where your mother is right now?", "language": "en"}
+run1 diff: {"people_count": 2, "vulnerable_groups": ["elderly", "medical_device", "disabled"]}  needs=['power for ventilator', 'urgent medical support'] fq=Wie lautet Ihre genaue Adresse (Straße, Hausnummer, Etage)?
+run2 diff: {}  needs=['power for ventilator', 'urgent evacuation due to flooding'] fq=Wo genau ist Ihre Mutter (Straße und Hausnummer, Etage)?
+
+### judge 0.9 / 0.9
+MSG: I haven't heard from my neighbour since the flooding started yesterday evening. He's 82, lives alone, and his street is badly flooded. Someone needs to check on him.
+REF: {"category": "missing_person", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check"], "contact": null, "next_action": "ask_followup", "follow_up_question": "What is your neighbour's address so we can send someone to check on him?", "language": "en"}
+run1 diff: {"category": "vulnerable_person"}  needs=['welfare check'] fq=Wie lautet die Adresse Ihres Nachbarn (Straße und Hausnummer)?
+run2 diff: {"category": "vulnerable_person"}  needs=['welfare check'] fq=Wie lautet die Adresse Ihres Nachbarn (Straße und Hausnummer)?
+
+### judge 0.9 / 0.9
+MSG: Man bleeding heavily from his arm, glass cut, he was boarding up his window before the evacuation. He is awake. We are at the corner of Birkenplatz, near the pharmacy. 0176 9984155
+REF: {"category": "medical_emergency", "urgency": "critical", "address": "Birkenplatz, near the pharmacy", "people_count": 1, "vulnerable_groups": [], "needs": ["urgent medical help"], "contact": "0176 9984155", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Ecke Birkenplatz, bei der Apotheke", "language": "de"}  needs=['stop severe bleeding', 'medical treatment', 'bandage'] fq=None
+run2 diff: {"address": "Ecke Birkenplatz, bei der Apotheke", "language": "de"}  needs=['bleeding control', 'medical treatment for deep cut'] fq=None
+
+### judge 0.9 / 0.9
+MSG: hello, so, um, my mother fell down the stairs, I think she broke her hip, she's conscious but in a lot of pain. We are on Fliederweg, I don't know the house number exactly, the one with the blue door. My phone is 0151 6627304.
+REF: {"category": "medical_emergency", "urgency": "critical", "address": "Fliederweg", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["urgent medical help"], "contact": "0151 6627304", "next_action": "ask_followup", "follow_up_question": "What is the house number on Fliederweg?", "language": "en"}
+run1 diff: {"address": "Fliederweg, Haus mit blauer Tür"}  needs=['medical help for hip injury', 'pain relief'] fq=What is the exact house number on Fliederweg?
+run2 diff: {"address": "Fliederweg, Haus mit blauer Tür"}  needs=['medical help for hip fracture', 'pain relief', 'ambulance'] fq=What is the exact house number on Fliederweg?
+
+### judge 0.9 / 1.0
+MSG: My neighbour Mrs. Weber lives alone on the 4th floor at Lindenhofallee 27. She is 84 and can barely walk. After the storm last night a tree came down in the street and the power is out. I knocked twice this morning, no answer, and her phone goes straight to voicemail. I'm worried something happened to her. My number is 0157 3321945. Please send someone to check on her.
+REF: {"category": "vulnerable_person", "urgency": "high", "address": "Lindenhofallee 27, 4. floor", "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["welfare check"], "contact": "0157 3321945", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Lindenhofallee 27, 4. Etage"}  needs=['welfare check', 'check on wellbeing after power outage'] fq=None
+run2 diff: {}  needs=['welfare check', 'power restoration'] fq=None
+
+### judge 0.9 / 0.8
+MSG: hi sorry to bother, its mark from down the road. my dad hasnt answered his phone since the storm hit yesterday evening. he's 79, lives by himself, im stuck across town cause roads are blocked. could someone just go see if he is ok? he lives on Ahornweg, i think number 9 or 11, second floor flat. sorry i dont remember exactly
+REF: {"category": "vulnerable_person", "urgency": "high", "address": "Ahornweg", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Can you confirm the exact house number and flat of your father on Ahornweg?", "language": "en"}
+run1 diff: {"address": "Ahornweg, 2. Etage (Hausnummer unklar)"}  needs=['welfare check'] fq=Können Sie die genaue Hausnummer herausfinden (z. B. über Nachbarn, Post oder Unterlagen)?
+run2 diff: {"category": "missing_person", "address": "Ahornweg, Hausnummer 9 oder 11, 2. Etage"}  needs=['welfare check', 'contact father'] fq=Können Sie bitte herausfinden, ob es Hausnummer 9 oder 11 ist, bevor wir jemanden hinschicken?
+
+### judge 0.9 / 0.9
+MSG: Elderly man not seen since storm
+REF: {"category": "vulnerable_person", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Where does the man live and how can we reach you?", "language": "en"}
+run1 diff: {"category": "missing_person"}  needs=['welfare check', 'locate missing person'] fq=Where does the man live (street and house number)?
+run2 diff: {"category": "missing_person"}  needs=['welfare check', 'locate missing person'] fq=Where does he live (street and house number)?
+
+### judge 0.9 / 1.0
+MSG: I'm the carer for a disabled woman, Ms. Roth, in the ground-floor flat at Birkenpfad 12. I normally visit every day but since the storm the whole street is cordoned off because of the fallen power lines and I cannot get to her. She uses a wheelchair, cannot get out on her own, and she is completely alone since yesterday. No one else has a key. I can be reached at 0162 8455102. She needs someone to check on her today.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Birkenpfad 12, ground floor", "people_count": 1, "vulnerable_groups": ["disabled"], "needs": ["welfare check", "help leaving the flat"], "contact": "0162 8455102", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"category": "vulnerable_person", "address": "Birkenpfad 12, ground-floor flat"}  needs=['welfare check', 'check power line cordon access', 'possible evacuation support'] fq=None
+run2 diff: {"address": "Birkenpfad 12, ground-floor flat"}  needs=['welfare check', 'help leaving the flat', 'access past cordon'] fq=None
+
+### judge 0.7 / 0.7
+MSG: Hallo, ich suche meinen Sohn. Er ist 8 Jahre alt und war auf dem Heimweg von der Schule, als das Hochwasser kam. Er hat ein rotes Regenjacke an. Wir wohnen in der Lindenholzstraße 27, aber er ist noch nicht angekommen. Letztes Signal vom Handy war vor zwei Stunden. Meine Nummer ist 0152 3347891. Bitte helfen Sie!
+REF: {"category": "missing_person", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["child"], "needs": ["search for missing child"], "contact": "0152 3347891", "next_action": "ask_followup", "follow_up_question": "Wo haben Sie Ihren Sohn zuletzt gesehen oder welchen Schulweg nimmt er?", "language": "de"}
+run1 diff: {"address": "Lindenholzstraße 27", "next_action": "dispatch_now"}  needs=['search for missing child', "locate child's phone"] fq=None
+run2 diff: {"address": "Lindenholzstraße 27", "next_action": "dispatch_now"}  needs=['search for missing child', "locate child's phone"] fq=None
+
+### judge 0.9 / 0.9
+MSG: meine mutter ich komm nicht an sie ran sie wohnt am ahornweg 4 im 2. og sie is 79 und gehbehindert das wasser steht schon auf der strasse hab angst dass sie nich raus kann hab ihr 5x angerufen niemand geht ran
+REF: {"category": "missing_person", "urgency": "high", "address": "Ahornweg 4, 2. OG", "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["welfare check", "help leaving the flat"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"category": "vulnerable_person"}  needs=['welfare check', 'help leaving the flat if flooding'] fq=None
+run2 diff: {"category": "evacuation_help"}  needs=['help leaving the flat', 'welfare check'] fq=None
+
+### judge 1.0 / 0.9
+MSG: Hallo, ich bin Nachbarin aus dem Haus gegenüber. Im 2. OG in der Lindenholzstraße 27 wohnt ein älterer Herr im Rollstuhl, Herr Brandt. Wir müssen alle jetzt raus wegen der Bombe, aber er kommt die Treppe allein nicht runter, er hat keinen Aufzug im Haus. Ich hab unten gewartet, aber ich schaff ihn nicht allein. Seine Tochter ist nicht erreichbar. Bitte schicken Sie jemanden, der ihm hilft! Meine Nummer ist 0157 3288412, ich stehe vor dem Haus.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Lindenholzstraße 27, 2. OG", "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["help leaving the flat", "wheelchair transport down stairs"], "contact": "0157 3288412", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['help carrying wheelchair down stairs', 'evacuation assistance'] fq=None
+run2 diff: {"urgency": "critical"}  needs=['help carrying wheelchair user down stairs', 'evacuation before bomb clearance'] fq=None
+
+### judge 1.0 / 0.9
+MSG: meine schwester kann nicht laufen, sie liegt im bett, wir müssen evakuieren wegen der bombe, sie wiegt sehr viel, ich bekomme sie allein nicht raus, bitte schnell helfen, wohnen in der ahornweg, nummer weiß ich grad nicht, 3. stock
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Ahornweg, 3. Stock", "people_count": 2, "vulnerable_groups": ["disabled"], "needs": ["help leaving the flat", "bedridden transport"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie lautet die Hausnummer und die genaue Adresse im Ahornweg?", "language": "de"}
+run1 diff: {}  needs=['help leaving the flat', 'evacuation assistance', 'carry assistance for bedridden person'] fq=Wie lautet die Hausnummer im Ahornweg?
+run2 diff: {"urgency": "critical"}  needs=['help carrying bedridden person downstairs', 'urgent evacuation'] fq=Wie lautet die Hausnummer im Ahornweg?
+
+### judge 0.9 / 0.8
+MSG: Ja hallo, also, ich wohne im Hinterhof, Am Salzwiesenweg 4, und da ist die Frau Krause, die ist glaub ich so um die 90, die wohnt allein im ersten Stock und die kann kaum noch laufen, die geht nur mit Rollator bis zur Tür. Und jetzt heißt es ja alle müssen raus wegen der Bombe da. Ich hab bei ihr geklingelt, sie macht auf, aber sie traut sich die Treppe nicht runter, die ist zu steil für die. Ich kann sie nicht tragen, ich hab selbst ein schlechtes Bein. Kann jemand kommen und sie runterholen? Sie hat kein Handy glaub ich.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Am Salzwiesenweg 4, 1. Stock", "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["help leaving the flat", "support down stairs with rollator"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Am Salzwiesenweg 4, Hinterhof, 1. Stock"}  needs=['help leaving the flat', 'evacuation support'] fq=None
+run2 diff: {"address": "Am Salzwiesenweg 4, 1. Stock, Hinterhof"}  needs=['help evacuating down stairs', 'evacuation due to bomb'] fq=None
+
+### judge 1.0 / 0.9
+MSG: Hallo, meine Mutter ist Diabetikerin und ihr Insulin muss gekühlt werden. Wir haben seit gestern keinen Strom, der Kühlschrank ist lauwarm. Sie wohnt allein im 2. OG, Lindenweg 7. Ich bin nicht vor Ort, meine Nummer ist 0172 445 90 12. Es sind noch zwei Pens im Kühlschrank.
+REF: {"category": "supplies", "urgency": "high", "address": "Lindenweg 7, 2. OG", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["cool storage for insulin", "welfare check"], "contact": "0172 445 90 12", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['cooling for insulin', 'welfare check'] fq=None
+run2 diff: {}  needs=cooling for insulin fq=None
+
+### judge 1.0 / 0.9
+MSG: Insulin geht bald kaputt, kein Strom seit 2 Tagen, was kann man tun?? Familie Berger, Ahornstraße
+REF: {"category": "supplies", "urgency": "high", "address": "Ahornstraße", "people_count": null, "vulnerable_groups": [], "needs": ["cool storage for insulin"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie lautet die Hausnummer in der Ahornstraße?", "language": "de"}
+run1 diff: {}  needs=['cool storage for insulin', 'information on insulin shelf life'] fq=Wie lautet die vollständige Adresse (Hausnummer und Etage) und wie viele Personen sind betroffen?
+run2 diff: {"vulnerable_groups": ["medical_device"]}  needs=['cool storage for insulin', 'information on insulin storage'] fq=Wie lautet die Hausnummer in der Ahornstraße, damit wir Ihnen helfen können?
+
+### judge 1.0 / 0.9
+MSG: Also ich war grad bei meiner Nachbarin, Frau Kowalski, die ist 78 und braucht ihr Insulin, und der Kühlschrank is jetzt echt warm. Sie hat mir das gesagt, ich soll mal fragen. Sie wohnt Birkenplatz 3, Erdgeschoss links. Sie kann schlecht laufen, ich hab keine Zeit da zu bleiben. Meine Nummer 0151 223 84 76.
+REF: {"category": "supplies", "urgency": "high", "address": "Birkenplatz 3, Erdgeschoss links", "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["cool storage for insulin", "welfare check"], "contact": "0151 223 84 76", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['cooling for insulin', 'mobility support', 'welfare check'] fq=None
+run2 diff: {}  needs=['cooling for insulin', 'mobility support', 'help leaving the flat'] fq=None
+
+### judge 0.8 / 0.7
+MSG: my father is on a ventilator at home, the battery is at 9% and it keeps beeping, we lost power since the storm. he is at Lindenholzweg 27, 2nd floor, flat left. I'm his daughter, my mobile is 0152 3347 8891. please hurry
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Lindenholzweg 27, 2nd floor, flat left", "people_count": 1, "vulnerable_groups": ["medical_device"], "needs": ["power for ventilator", "urgent medical support"], "contact": "0152 3347 8891", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Lindenholzweg 27, 2. Etage, Wohnung links", "people_count": null}  needs=['power for ventilator', 'urgent battery backup'] fq=None
+run2 diff: {"people_count": null, "vulnerable_groups": ["elderly", "medical_device"]}  needs=['power for ventilator', 'urgent battery backup'] fq=None
+
+### judge 0.7 / 0.6
+MSG: they are evacuating our street because of the old bomb they found, my husband is bedridden after his stroke and I can't carry him down the stairs myself, we are on the 3rd floor at Birkenstieg 9, please send someone, calling me won't work my phone is almost dead, number is 0160 7788 1234
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Birkenstieg 9, 3rd floor", "people_count": 2, "vulnerable_groups": ["disabled"], "needs": ["help leaving the flat", "transport to safety"], "contact": "0160 7788 1234", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Birkenstieg 9, 3. floor", "vulnerable_groups": ["elderly", "disabled"], "contact": "0160 7788 1234 (phone almost dead)"}  needs=['help carrying bedridden person downstairs', 'evacuation assistance'] fq=None
+run2 diff: {"address": "Birkenstieg 9, 3. Stock", "vulnerable_groups": ["disabled", "elderly"], "contact": "0160 7788 1234 (phone almost dead)"}  needs=['help carrying bedridden man downstairs', 'evacuation assistance'] fq=None
+
+### judge 0.6 / 0.8
+MSG: the police said everyone on Ahornhain must leave by 6pm because of the bomb but my grandma refuses and she can barely walk, i'm at work and can't get there in time. i don't know her exact flat number, it's in the building on Ahornhain somewhere near the bakery. her name is Rosa. call me 0157 9922 4477
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Ahornhain", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["help leaving the flat", "convincing her to evacuate"], "contact": "0157 9922 4477", "next_action": "ask_followup", "follow_up_question": "What is the house number and flat number where Rosa lives on Ahornhain?", "language": "en"}
+run1 diff: {"address": "Ahornhain, near the bakery", "vulnerable_groups": ["elderly", "disabled"], "contact": "0157 9922 4474"}  needs=['help leaving the flat', 'evacuation before 6pm deadline'] fq=What is your grandmother's exact address or flat number on Ahornhain?
+run2 diff: {"address": "Ahornhain, near the bakery", "vulnerable_groups": ["elderly", "disabled"]}  needs=['help leaving the flat', 'evacuation before 6pm'] fq=Wie lautet die genaue Adresse oder die Hausnummer und Etage Ihrer Großmutter?
+
+### judge 0.9 / 0.8
+MSG: There's a big tree branch hanging over the pavement on Lindenholzweg, right near the bakery. It's cracked and looks like it could fall any minute. Nobody is hurt but people keep walking under it because the streetlights are out and it's dark.
+REF: {"category": "hazard", "urgency": "medium", "address": "Lindenholzweg", "people_count": 0, "vulnerable_groups": [], "needs": ["secure or remove hanging branch"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"people_count": null}  needs=['secure or remove cracked branch', 'warn pedestrians', 'barrier off pavement'] fq=None
+run2 diff: {"address": "Lindenholzweg, near the bakery", "people_count": null}  needs=['remove hanging tree branch', 'warn pedestrians', 'lighting or barrier'] fq=None
+
+### judge 0.8 / 0.8
+MSG: hi sorry to bother you, um, so I was walking home and, yeah, there's a power line down across Erlenbachstraße, like lying right on the road, near number 22 or so. It's sparking a bit. No one's trapped or anything, I just, you know, thought someone should know. I'm Dave, 0152 44719023.
+REF: {"category": "hazard", "urgency": "medium", "address": "Erlenbachstraße", "people_count": 0, "vulnerable_groups": [], "needs": ["secure downed power line"], "contact": "0152 44719023", "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Erlenbachstraße (near number 22)", "people_count": null}  needs=['secure downed sparking power line'] fq=None
+run2 diff: {"address": "Erlenbachstraße, near number 22", "people_count": null}  needs=['secure downed sparking power line'] fq=None
+
+### judge 0.9 / 0.9
+MSG: fallen tree blocking whole road at Birkenstieg 7, cant drive thru, no one hurt, we r ok in our house just wanted to report it. also no power since yesterday but thats everyone right
+REF: {"category": "hazard", "urgency": "medium", "address": "Birkenstieg 7", "people_count": 0, "vulnerable_groups": [], "needs": ["clear blocked road"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"people_count": null}  needs=['remove fallen tree from road', 'information on power restoration'] fq=None
+run2 diff: {"people_count": null}  needs=['remove fallen tree from road', 'information on power restoration'] fq=None
+
+### judge 1.0 / 0.9
+MSG: A large ice-covered branch has come down on Vogelsanggasse and it's leaning against a gas street lamp post, pulling on it. The pavement is blocked. Nobody was hit and no one is trapped. It's been like this since last night. You can reach me at 0160 55873014 if you need details.
+REF: {"category": "hazard", "urgency": "medium", "address": "Vogelsanggasse", "people_count": 0, "vulnerable_groups": [], "needs": ["secure leaning branch and lamp post"], "contact": "0160 55873014", "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['remove fallen branch', 'secure gas lamp post'] fq=None
+run2 diff: {"people_count": null}  needs=['remove fallen branch', 'secure gas lamp post', 'clear pavement'] fq=None
+
+### judge 0.9 / 0.9
+MSG: hello my neighbur she has a machine for breathing i think ventilator, water is coming into the street and power gone since morning, she is very scared, i think battery almost finish. she lives on Ahornstrasse but i dont know the number exactly, maybe near the bakery
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Ahornstrasse", "people_count": 1, "vulnerable_groups": ["medical_device"], "needs": ["power for ventilator", "help locating patient"], "contact": null, "next_action": "ask_followup", "follow_up_question": "What is the house number or flat where she lives?", "language": "en"}
+run1 diff: {}  needs=['power for ventilator', 'urgent welfare check', 'possible evacuation from rising water'] fq=Do you know the house number or the name of your neighbour so we can find her flat on Ahornstrasse?
+run2 diff: {"address": "Ahornstrasse (near the bakery)"}  needs=['power for ventilator', 'possible evacuation from rising water', 'reassurance'] fq=What is the house number or flat where she lives, or can you reach her by phone?
+
+### judge 1.0 / 0.9
+MSG: Home dialysis patient here. No electricity since the storm, fridge with my dialysis fluid is warming up and my machine won't run. I'm supposed to do treatment tonight. Birkenallee 27, 2nd floor, flat 4. You can call me at 0176 9931204. I'm 62 and alone.
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Birkenallee 27, 2nd floor, flat 4", "people_count": 1, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for home dialysis machine", "cooling for dialysis fluid"], "contact": "0176 9931204", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['power for home dialysis machine', 'cool storage for dialysis fluid'] fq=None
+run2 diff: {"category": "power_depended_device"}  needs=['power for home dialysis machine', 'cooling for dialysis fluid', 'urgent dialysis treatment tonight'] fq=None
+
+### judge 0.8 / 0.8
+MSG: my mother oxygen machine battery dying, basement flat flooding, we cant get out, Vogelsangweg 3
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Vogelsangweg 3", "people_count": 2, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for oxygen concentrator", "evacuation from flooding flat"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"category": "medical_emergency", "people_count": null}  needs=['power for oxygen concentrator', 'rescue from flooding', 'urgent evacuation'] fq=None
+run2 diff: {"category": "medical_emergency", "people_count": null}  needs=['power for oxygen concentrator', 'rescue from flooding basement flat'] fq=None
+
+### judge 1.0 / 0.9
+MSG: I want to know if my insurance covers the water damage. The basement of our house at Ahornstrasse 27 is full of water, two metres, we pumped all night. Nobody is in danger, we are staying upstairs. But who pays for this? Is there someone from the city who can tell us about flood damage claims? You can reach me at 0160 5591 2273.
+REF: {"category": "information", "urgency": "medium", "address": "Ahornstrasse 27", "people_count": null, "vulnerable_groups": [], "needs": ["information about insurance coverage for flood damage"], "contact": "0160 5591 2273", "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['information on flood damage claims', 'insurance coverage for water damage'] fq=None
+run2 diff: {"urgency": "low"}  needs=['information on flood damage insurance claims'] fq=None
+
+### judge 0.7 / 0.7
+MSG: I've been standing at this info point for over an hour and nobody has come to our street. We live on Kastanienallee, number 9, ground floor, and the water is in our hallway already, maybe 10 centimetres, we can still walk out. But my husband called four times and they said sandbags would come. Where are the sandbags?? This is a disgrace. Frau Weber, 0176 4482 0915.
+REF: {"category": "hazard", "urgency": "medium", "address": "Kastanienallee 9, ground floor", "people_count": null, "vulnerable_groups": [], "needs": ["sandbags", "information about response delay"], "contact": "0176 4482 0915", "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"urgency": "high", "next_action": "dispatch_now"}  needs=['sandbags', 'water entering hallway', 'urgent assistance'] fq=None
+run2 diff: {"urgency": "high", "next_action": "dispatch_now"}  needs=['sandbags', 'water intrusion help'] fq=None
+
+### judge 0.5 / 0.7
+MSG: Hello, sorry to bother you, this is not really an emergency I think, um, but the flood washed away my beehives, I keep bees at the allotment garden on Ulmenweg, and, well, the hives are floating in the field next to it. I'm worried the bees will die or swarm somewhere. Is there anyone who handles that kind of thing? I'm Herr Krause, 0157 2201 6634.
+REF: {"category": "other", "urgency": "low", "address": "Ulmenweg, allotment garden", "people_count": 1, "vulnerable_groups": [], "needs": ["help recovering beehives from floodwater"], "contact": "0157 2201 6634", "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"category": "hazard", "urgency": "medium", "address": "Ulmenweg (Kleingartenanlage), Feld daneben", "people_count": null, "language": "de"}  needs=['bee rescue / relocation of floating hives', 'prevent swarming'] fq=None
+run2 diff: {"category": "hazard", "urgency": "medium", "address": "Ulmenweg"}  needs=['removal of floating beehives', 'beekeeper assistance'] fq=None
+
+### judge 1.0 / 0.9
+MSG: Meine Mutter (79, alleinstehend) seit 2 Tagen nicht erreichbar. Sie wohnt in der Fliederstraße. Wir haben gestern schon mal jemanden hingeschickt, aber niemand hat aufgemacht. Vielleicht ist sie bei Bekannten, aber das Handy ist immer an.
+REF: {"category": "vulnerable_person", "urgency": "high", "address": "Fliederstraße", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Haben Sie die Hausnummer der Wohnung Ihrer Mutter in der Fliederstraße?", "language": "de"}
+run1 diff: {}  needs=['welfare check'] fq=Wie lautet die Hausnummer und die Wohnung Ihrer Mutter in der Fliederstraße?
+run2 diff: {"category": "missing_person"}  needs=['welfare check', 'locate missing person'] fq=Welche Hausnummer hat Ihre Mutter in der Fliederstraße?
+
+### judge 0.8 / 0.8
+MSG: Nachbarin im 3. OG nicht mehr gesehen seit Strom weg, 91 Jahre, dement, Angehörige erreichen sie nicht. Adresse hab ich nicht dabei, sie heißt Frau Weber. Meine Nummer 0176 5541203.
+REF: {"category": "vulnerable_person", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check"], "contact": "0176 5541203", "next_action": "ask_followup", "follow_up_question": "Wie lautet die Adresse bzw. Hausnummer des Hauses, in dem Frau Weber wohnt?", "language": "de"}
+run1 diff: {"category": "missing_person", "vulnerable_groups": ["elderly", "disabled"]}  needs=['welfare check', 'contact relatives'] fq=Wie lautet die genaue Adresse (Straße und Hausnummer) von Frau Weber?
+run2 diff: {"category": "missing_person", "vulnerable_groups": ["elderly", "disabled"]}  needs=['welfare check', 'locate address of neighbor'] fq=Wie lautet die Adresse bzw. Straße und Hausnummer von Frau Weber?
+
+### judge 0.9 / 0.9
+MSG: Hallo, ich schreibe für meinen Vater. Er hat einen Sauerstoffkonzentrator zuhause und seit dem Stromausfall läuft nur noch der Akku, der hält glaube ich noch ein paar Stunden. Wir kommen nicht zu ihm wegen der gesperrten Straßen. Er wohnt im Lindenweg 7, 2. OG links. Seine Nummer ist 0152 44876213. Bitte hilft ihm schnell!
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Lindenweg 7, 2. OG links", "people_count": 1, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for oxygen concentrator", "backup oxygen supply"], "contact": "0152 44876213", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['power for oxygen concentrator', 'urgent assistance at home'] fq=None
+run2 diff: {}  needs=['power for oxygen concentrator', 'urgent assistance to father at home'] fq=None
+
+### judge 0.9 / 1.0
+MSG: Hi, I'm writing for my neighbour across the hall. She has a 4-month-old baby and they've run out of formula. The shops nearby are closed because of the heatwave. They live at Lindenweg 8, 2nd floor, flat 3. Her name is Amelie and her number is 0176 553 4021. It's just her and the baby.
+REF: {"category": "supplies", "urgency": "high", "address": "Lindenweg 8, 2nd floor, flat 3", "people_count": 2, "vulnerable_groups": ["child"], "needs": ["baby formula"], "contact": "0176 553 4021", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Lindenweg 8, 2. Stock, Wohnung 3"}  needs=['baby formula'] fq=None
+run2 diff: {}  needs=['baby formula', 'heatwave support'] fq=None
+
+### judge 0.9 / 1.0
+MSG: my phone is dead n i got no way to charge it, cant call anyone, its so hot n i need to reach my family. is there a charging station anywhere near birkenstrasse? i can walk. just me
+REF: {"category": "supplies", "urgency": "medium", "address": "Birkenstrasse", "people_count": 1, "vulnerable_groups": [], "needs": ["phone charging"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Birkenstraße"}  needs=['phone charging', 'contact family'] fq=None
+run2 diff: {}  needs=['phone charging', 'contact family', 'cool place'] fq=None
+
+### judge 0.9 / 1.0
+MSG: So, um, yeah, I just came by because, you know, my grandmother, she's 84, she lives alone at Ahornallee 22, ground floor, and, uh, she called me this morning saying she's out of water, like completely, and she can't really go out in this heat, she gets dizzy. I'm at work all day, I can't get there till evening. She doesn't have a mobile. It's just her in the flat.
+REF: {"category": "supplies", "urgency": "high", "address": "Ahornallee 22, ground floor", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["drinking water delivery"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"category": "vulnerable_person"}  needs=['water delivery', 'welfare check in heatwave'] fq=None
+run2 diff: {}  needs=drinking water delivery fq=None
+
+### judge 0.9 / 0.9
+MSG: Brauch mal kerzen mein handy is fast leer und ich hab kein licht mehr hier, wohn in der Ahornzeile oben, kann jemand vorbeibringen? Is echt dunkel
+REF: {"category": "supplies", "urgency": "medium", "address": "Ahornzeile", "people_count": null, "vulnerable_groups": [], "needs": ["candles", "phone charging"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie lautet Ihre genaue Adresse mit Hausnummer in der Ahornzeile?", "language": "de"}
+run1 diff: {"people_count": 1}  needs=['candles', 'phone charging'] fq=Wie lautet Ihre genaue Adresse mit Hausnummer in der Ahornzeile?
+run2 diff: {"people_count": 1}  needs=['candles', 'phone charging'] fq=Welche Hausnummer in der Ahornzeile?
+
+### judge 1.0 / 0.9
+MSG: Hallo, ich bin Nachbarin aus dem Haus gegenüber. Bei uns im 2. OG wohnt Frau Berger, sie ist im Rollstuhl und kommt die Treppe nicht runter. Der Sturm hat das Dach beschädigt, die Feuerwehr sagt, wir müssen das Haus verlassen. Sie ist allein zuhause, Lindenweg 22, 2. OG. Ich hab leider kein Handy, aber sie hat ein Festnetz: 030 4456789.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Lindenweg 22, 2. OG", "people_count": 1, "vulnerable_groups": ["disabled"], "needs": ["help leaving the flat", "wheelchair transport down stairs"], "contact": "030 4456789", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['help leaving the flat', 'wheelchair evacuation down stairs'] fq=None
+run2 diff: {"urgency": "critical"}  needs=['help leaving the flat', 'evacuation down stairs', 'wheelchair transport'] fq=None
+
+### judge 0.9 / 0.9
+MSG: Also, äh, ich war gerade Tür-klopfen unterwegs, im Eichenkamp, und da, in der Nummer 17 glaub ich, wohnen zwei alte Leute, drittes Stockwerk, kein Aufzug im Haus. Die trauen sich nach dem Sturm nicht runter, weil ein Baum auf dem Gehweg liegt und die Angst haben. Die wollen eigentlich zu ihrer Tochter. Die Tochter hat mir die Nummer gegeben: 0157 3320456.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Eichenkamp 17, 3. OG", "people_count": 2, "vulnerable_groups": ["elderly"], "needs": ["help getting down the stairs", "transport to relative"], "contact": "0157 3320456", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Eichenkamp 17, 3. Stockwerk"}  needs=['help leaving the flat', 'transport to daughter'] fq=None
+run2 diff: {"address": "Eichenkamp 17, 3. Stockwerk"}  needs=['help leaving the flat', 'transport to daughter'] fq=None
+
+### judge 0.8 / 0.9
+MSG: Hallo, mein Nachbar hat gestern beim Gassi-Gehen seinen Hund verloren, seit dem Stromausfall sind überall Taschenlampen und es ist so dunkel, der Hund ist weggelaufen, brauche Hilfe beim Suchen. Er heißt Bello, brauner Labrador.
+REF: {"category": "other", "urgency": "low", "address": null, "people_count": null, "vulnerable_groups": [], "needs": ["help finding a lost dog"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"category": "missing_person", "urgency": "medium"}  needs=['help searching for lost dog'] fq=None
+run2 diff: {"category": "missing_person"}  needs=['help searching for lost dog'] fq=None
+
+### judge 0.9 / 1.0
+MSG: Guten Tag, kurze Frage: deckt die Versicherung eigentlich Schäden ab, die durch den Stromausfall entstanden sind? Mein Gefrierschrank ist aufgetaut, da drin war Fleisch für über 200 Euro. Wohnhaft Lindenweg 22, 2. OG. Danke im Voraus.
+REF: {"category": "information", "urgency": "low", "address": "Lindenweg 22, 2. OG", "people_count": null, "vulnerable_groups": [], "needs": ["insurance information for spoiled food"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"people_count": 1}  needs=['insurance information about spoilage damage'] fq=None
+run2 diff: {}  needs=['insurance information'] fq=None
+
+### judge 0.8 / 0.8
+MSG: Ich will mich beschweren!! Ich bin gestern drei Mal bei Ihnen gewesen und keiner hat mir gesagt wann der Strom wieder kommt, jetzt sitze ich schon den zweiten Tag im Kalten, das ist doch eine Frechheit, so behandelt man alte Leute nicht
+REF: {"category": "information", "urgency": "medium", "address": null, "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["information on power restoration", "warm place to stay"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wo genau wohnen Sie, damit wir Ihnen einen warmen Aufenthaltsraum nennen können?", "language": "de"}
+run1 diff: {"category": "shelter", "urgency": "high"}  needs=['warm shelter', 'information on power restoration'] fq=Wie ist Ihre Adresse, damit wir Ihnen einen warmen Aufenthaltsort nennen oder jemanden zu Ihnen schicken können?
+run2 diff: {"category": "shelter", "urgency": "high"}  needs=['warm shelter', 'information on power restoration'] fq=Wie lautet Ihre Adresse, damit wir Ihnen einen warmen Aufenthaltsort vermitteln können?
+
+### judge 0.9 / 0.9
+MSG: Mein Wellensittich ist abgehauen, Käfig stand am offenen Fenster weil Heizung aus war, Vogel ist irgendwo im Treppenhaus, Ahornallee 8. Kann jemand kommen? 0176 5534120
+REF: {"category": "other", "urgency": "low", "address": "Ahornallee 8", "people_count": 1, "vulnerable_groups": [], "needs": ["help catching an escaped budgie"], "contact": "0176 5534120", "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"people_count": null}  needs=['help catching escaped bird in stairwell'] fq=None
+run2 diff: {"people_count": null}  needs=['help finding escaped bird'] fq=None
+
+### judge 0.8 / 0.8
+MSG: Hallo, ich war gerade draußen auf dem Weg zum Supermarkt und auf der Lindenholzallee liegt ein großer Baum auf der Fahrbahn, gleich bei der Kreuzung. Niemand ist verletzt, glaube ich, aber die Straße ist komplett blockiert. Ich wollte das nur melden. Mein Name ist Petra, 0172 448 90 12.
+REF: {"category": "hazard", "urgency": "medium", "address": "Lindenholzallee", "people_count": 0, "vulnerable_groups": [], "needs": ["clear fallen tree from road"], "contact": "0172 448 90 12", "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Lindenholzallee, bei der Kreuzung", "people_count": null}  needs=['remove fallen tree from road'] fq=None
+run2 diff: {"address": "Lindenholzallee, bei der Kreuzung", "people_count": null}  needs=['remove fallen tree', 'clear blocked road'] fq=None
+
+### judge 0.8 / 0.8
+MSG: also ich hab grad beim hund gassi gehn gesehen da hängt bei der alten mühle in der feldkirchner straße 27 so ein stromkabel runter auf dem gehweg, funkt noch glaub ich, keine ahnung ob strom drauf is. niemand liegt da drunter oder so, hab geschaut. soll ich da bleiben oder?
+REF: {"category": "hazard", "urgency": "medium", "address": "Feldkirchner Straße 27", "people_count": 0, "vulnerable_groups": [], "needs": ["secure downed power line", "cordon off pavement"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Feldkirchner Straße 27 (bei der alten Mühle)", "people_count": 1}  needs=['secure downed power line', 'keep pedestrians away'] fq=None
+run2 diff: {"address": "Feldkirchner Straße 27 (bei der alten Mühle)", "people_count": null}  needs=['secure downed power line', 'warn passers-by'] fq=None
+
+### judge 0.8 / 0.8
+MSG: bin grad an der ecke vom rosenkampweg, da is die ganze fahrbahn voll mit erde und steinen, irgendwas is da reingerutscht, die strasse is dicht. keine menschen in gefahr soweit ich seh, aber die müllwagen und die rettung kommen da glaub ich net durch. grüße timo
+REF: {"category": "hazard", "urgency": "medium", "address": "Rosenkampweg", "people_count": 0, "vulnerable_groups": [], "needs": ["clear blocked road", "keep emergency access open"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Ecke Rosenkampweg", "people_count": null}  needs=['clear blocked road', 'assess landslide debris'] fq=None
+run2 diff: {"address": "Ecke Rosenkampweg", "people_count": null}  needs=['road clearance for emergency vehicles'] fq=None
+
+### judge 0.9 / 0.9
+MSG: Hallo, ich bin in der Wohnung meiner Schwester, Lindenweg 8, 2. OG. Wir riechen Gas in der Küche, ziemlich stark. Der Herd ist aus, wir wissen nicht woher es kommt. Wir sind zu zweit, ich und meine Schwester, sie ist 78 und kaum mobil. Meine Nummer ist 0152 4478 2310. Bitte kommt schnell, wir trauen uns nicht mehr zu kochen oder Licht zu machen, ist ja eh kein Strom seit zwei Tagen.
+REF: {"category": "hazard", "urgency": "critical", "address": "Lindenweg 8, 2. OG", "people_count": 2, "vulnerable_groups": ["elderly"], "needs": ["gas leak check", "help evacuating the flat"], "contact": "0152 4478 2310", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"vulnerable_groups": ["elderly", "disabled"]}  needs=['gas leak assessment', 'evacuation from flat', 'ventilation guidance'] fq=None
+run2 diff: {"vulnerable_groups": ["elderly", "disabled"]}  needs=['gas leak response', 'help leaving the flat', 'evacuation support for immobile person'] fq=None
+
+### judge 0.9 / 1.0
+MSG: es läuft wasser bei uns rein!! wohnung am Rosenhag 23, erdgeschoss, das wasser steigt schon im flur, wir kommen nicht mehr raus, wir sind 3 personen, ein kind dabei, bitte bitte schickt jemanden, die heating is off since the blackout and now this, 0176 9930 4412
+REF: {"category": "hazard", "urgency": "critical", "address": "Rosenhag 23, Erdgeschoss", "people_count": 3, "vulnerable_groups": ["child"], "needs": ["rescue from rising water", "dry shelter"], "contact": "0176 9930 4412", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['rescue from rising water', 'evacuation from flat'] fq=None
+run2 diff: {"category": "evacuation_help"}  needs=['urgent rescue from rising water', 'evacuation to dry shelter', 'warmth'] fq=None
+
+### judge 0.8 / 0.9
+MSG: roof damage, need shelter for me and my son, where do we go?
+REF: {"category": "shelter", "urgency": "medium", "address": null, "people_count": 2, "vulnerable_groups": ["child"], "needs": ["dry shelter"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "en"}
+run1 diff: {"next_action": "ask_followup"}  needs=['shelter', 'roof damage assessment'] fq=Where are you right now (address or current location)?
+run2 diff: {}  needs=['shelter for family', 'roof damage assessment'] fq=None
+
+### judge 0.9 / 0.9
+MSG: Hallo, ich wohne im Hinterhof vom Lindenweg 7, 2. Etage links. Meine Mutter ist 84 und gehbehindert, sie kann die Treppen nicht runterkommen. Die Evakuierung läuft doch schon, alle sind weg. Ich bin bei ihr aber ich schaffe sie allein nicht. Wir sind zu zweit. Meine Nummer 0151 2233445.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Lindenweg 7, 2. Etage links", "people_count": 2, "vulnerable_groups": ["elderly", "disabled"], "needs": ["help leaving the flat", "carrying down stairs"], "contact": "0151 2233445", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Hinterhof Lindenweg 7, 2. Etage links"}  needs=['help carrying mother down stairs', 'evacuation transport'] fq=None
+run2 diff: {"address": "Hinterhof Lindenweg 7, 2. Etage links"}  needs=['help carrying mother down stairs', 'evacuation assistance'] fq=None
+
+### judge 1.0 / 0.9
+MSG: Also ich war gerade bei meiner Tante in der Fichtestraße, keine Ahnung ob Hausnummer, sie meinte Wasser läuft ihr in den Keller und ins Erdgeschoss rein, sie sitzt da. Ich bin schon wieder zu Hause. Sie ist 79 und allein.
+REF: {"category": "hazard", "urgency": "critical", "address": "Fichtestraße", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["rescue from rising water", "evacuate from flooding home"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie lautet die genaue Hausnummer in der Fichtestraße?", "language": "de"}
+run1 diff: {}  needs=['rescue from rising water', 'help leaving the flat', 'welfare check'] fq=Wie lautet die Hausnummer Ihrer Tante in der Fichtestraße, und kann sie das Haus noch selbst verlassen?
+run2 diff: {}  needs=['rescue from rising water', 'welfare check'] fq=Wie lautet die Hausnummer Ihrer Tante in der Fichtestraße, und kann sie das Haus noch selbst verlassen?
+
+### judge 0.8 / 0.8
+MSG: Hallo, ich habe gestern noch mit meiner Mutter telefoniert, sie ist 82 und wohnt allein in der Lindenholzweg 27, 2. OG. Heute geht niemand ran und die Nachbarin sagt, sie hat sie seit gestern Vormittag nicht mehr gesehen. Bei der Hitze mache ich mir große Sorgen, sie trinkt zu wenig. Ich bin selbst unterwegs, meine Nummer ist 0152 44873109.
+REF: {"category": "missing_person", "urgency": "high", "address": "Lindenholzweg 27, 2. OG", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check", "locate elderly woman"], "contact": "0152 44873109", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"category": "vulnerable_person"}  needs=['welfare check', 'heat exposure risk', 'hydration'] fq=None
+run2 diff: {"category": "vulnerable_person"}  needs=['welfare check', 'heat exposure risk', 'dehydration risk'] fq=None
+
+### judge 0.9 / 1.0
+MSG: Also ich war grad bei der alten Frau Krause vorbei, Am Birkenhain 9, EG links, die Tür stand offen, aber sie war nicht da. Der Fernseher lief. Sie ist 79 und etwas verwirrt, bei der Hitze kann sie irgendwo zusammengeklappt sein. Ich hab leider keine Nummer von ihr, meine ist 0163 55920147.
+REF: {"category": "missing_person", "urgency": "high", "address": "Am Birkenhain 9, EG links", "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["search for missing woman", "welfare check"], "contact": "0163 55920147", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"vulnerable_groups": ["elderly"]}  needs=['search for missing elderly woman', 'welfare check', 'protection from heat'] fq=None
+run2 diff: {}  needs=['search for missing elderly woman', 'welfare check'] fq=None
+
+### judge 0.8 / 0.9
+MSG: Mein Mann ist seit heute Morgen mit dem Fahrrad unterwegs, er hat Demenz und kam in der Hitze schonmal durcheinander. Zuletzt gesehen an der Ecke Eschenring. Er trägt eine graue Hose. Bitte schicken Sie jemanden, ich kann nicht so gut laufen. Telefon: 0170 66345812.
+REF: {"category": "missing_person", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["elderly", "disabled"], "needs": ["search for missing man"], "contact": "0170 66345812", "next_action": "ask_followup", "follow_up_question": "An welcher genauen Adresse oder Kreuzung am Eschenring wurde er zuletzt gesehen?", "language": "de"}
+run1 diff: {"address": "Ecke Eschenring", "people_count": null}  needs=['search for missing person with dementia', 'last seen at Eschenring corner'] fq=An welcher genauen Adresse/Ecke am Eschenring wurde er zuletzt gesehen, und in welche Richtung ging er?
+run2 diff: {"address": "Ecke Eschenring"}  needs=['search for missing husband', 'welfare check'] fq=An welcher Ecke des Eschenrings genau wurde er zuletzt gesehen, und in welche Richtung ist er gefahren?
+
+### judge 1.0 / 0.9
+MSG: Unser Hund ist bei der Evakuung weggelaufen, kleiner brauner Mischling, er hatte Angst vor den Lautsprecherdurchsagen. Letzt gesehen Eichenallee Richtung Spielplatz. Kann jemand von den Helfern mal schauen? Meine Tochter ist total verzweifelt, 0176 55309214.
+REF: {"category": "other", "urgency": "medium", "address": "Eichenallee Richtung Spielplatz", "people_count": null, "vulnerable_groups": ["child"], "needs": ["search for lost dog"], "contact": "0176 55309214", "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['search for missing dog', 'reassurance for daughter'] fq=None
+run2 diff: {"urgency": "low"}  needs=['search for lost dog', 'reassure child'] fq=None
+
+### judge 0.8 / 0.8
+MSG: neighbor just knocked on my door, her father fell down the stairs and is bleeding badly from his head, she cant call anyone bc phones are down. its at Lindensteg 9, 2nd floor, flat on the left. he is 78. i came here to get help. her name is Greta
+REF: {"category": "medical_emergency", "urgency": "critical", "address": "Lindensteg 9, 2nd floor", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["urgent medical help", "severe bleeding control"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {"address": "Lindensteg 9, 2nd floor, flat on the left", "people_count": 2}  needs=['urgent medical help for head bleeding', 'first aid for fall down stairs', 'contact with emergency services'] fq=None
+run2 diff: {"address": "Lindensteg 9, 2nd floor, flat on the left", "people_count": 2}  needs=['urgent medical care for severe head bleeding', 'help for injured man who fell down stairs'] fq=None
+
+### judge 0.9 / 1.0
+MSG: hey its me again, the guy from the corner flat. my wife uses a wheelchair, shes fine medically but we cant carry her down 3 flights in the dark, stairs are pitch black no lights. do you send someone?? we are at Ahornstrasse 12, 3. Etage, my mobile 0176 33901455
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Ahornstrasse 12, 3. Etage", "people_count": 2, "vulnerable_groups": ["disabled"], "needs": ["help leaving the flat", "transport with wheelchair"], "contact": "0176 33901455", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['help carrying wheelchair user down dark stairs', 'lighting for stairwell'] fq=None
+run2 diff: {}  needs=['help carrying wheelchair user down stairs', 'lighting for dark stairwell'] fq=None
+
+### judge 0.9 / 1.0
+MSG: Hallo, ich bin die Lisa. Meine Wohnung im Dachgeschoss ist komplett überhitzt, das Thermometer zeigt 37 Grad drinnen. Ich kann da einfach nicht mehr schlafen. Gibt es einen kühlen Ort, wo ich heute Nacht bleiben kann? Ich bin gesund, 34 Jahre alt, brauche nur einen Platz zum Schlafen. Ich wohne in der Lindenholzstraße 8.
+REF: {"category": "shelter", "urgency": "medium", "address": "Lindenholzstraße 8", "people_count": 1, "vulnerable_groups": [], "needs": ["cool place to sleep overnight"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Lindenholzstraße 8, Dachgeschoss"}  needs=['cool place to sleep tonight'] fq=None
+run2 diff: {}  needs=['cool place to sleep tonight'] fq=None
+
+### judge 0.7 / 0.9
+MSG: Ja hallo, also ich war jetzt drei Nächte quasi gar nicht am Schlafen, die Hitze, mein Zimmer geht nach Süden, das ist ne Sauna. Ich such halt irgendwas Kühles für heute Nacht, wo ich pennen kann. Bin ich allein, geht mir sonst gut. Wassertorweg, da wohn ich, Nummer weiß ich grad net auswendig, ist die 21 glaub ich.
+REF: {"category": "shelter", "urgency": "medium", "address": "Wassertorweg 21", "people_count": 1, "vulnerable_groups": [], "needs": ["cool place to sleep overnight"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "de"}
+run1 diff: {"address": "Wassertorweg 21 (unsicher)", "next_action": "ask_followup"}  needs=['cool place to sleep tonight'] fq=Können Sie bitte die genaue Hausnummer am Wassertorweg bestätigen?
+run2 diff: {"address": "Wassertorweg 21 (unsicher)"}  needs=['cool place to sleep tonight'] fq=None
+
+### judge 1.0 / 0.9
+MSG: Guten Tag, meine Freundin und ich (beide Mitte 20, gesund) suchen eine kühle Übernachtungsmöglichkeit. Unser Wohnheim am Ahornkamp hat keine Verschattung und die Fenster lassen sich kaum öffnen. Wir kommen gern selbst in einen Kühlraum oder eine Halle. Meine Nummer: 0176 5521903.
+REF: {"category": "shelter", "urgency": "medium", "address": "Ahornkamp", "people_count": 2, "vulnerable_groups": [], "needs": ["cool place to sleep overnight"], "contact": "0176 5521903", "next_action": "refer_to_resource", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['cool place to sleep overnight'] fq=None
+run2 diff: {"address": "Wohnheim Ahornkamp"}  needs=['cool overnight shelter'] fq=None
+
+### judge 0.9 / 0.9
+MSG: also ich war grad bei meiner mutter in der falkenwischer strasse, wohnung im 2. og, sie ist 84 und allein. im treppenhaus steht das wasser schon im ersten og und steigt. sie kommt die treppen nicht mehr runter allein, ich kann sie auch nicht tragen. was machen wir jetzt?? ihre handynummer 0160 45512387
+REF: {"category": "evacuation_help", "urgency": "critical", "address": "Falkenwischer Strasse, 2. OG", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["help leaving the flat", "dry shelter"], "contact": "0160 45512387", "next_action": "ask_followup", "follow_up_question": "Wie lautet die Hausnummer in der Falkenwischer Straße?", "language": "de"}
+run1 diff: {}  needs=['help leaving the flat', 'rescue from rising water'] fq=Wie lautet die Hausnummer in der Falkenwischer Strasse?
+run2 diff: {}  needs=['help leaving the flat', 'carry down stairs', 'urgent evacuation before water rises'] fq=Wie lautet die Hausnummer in der Falkenwischer Strasse?
+
+### judge 1.0 / 0.9
+MSG: My mother uses an oxygen concentrator at home, the battery backup is almost dead now. We have been without power since yesterday evening. She is 78 and cannot breathe well without it. We live at Lindenholzweg 23, 2nd floor. My phone number is 0152 88734120. Please hurry.
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Lindenholzweg 23, 2nd floor", "people_count": 1, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for oxygen concentrator", "urgent medical support"], "contact": "0152 88734120", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['power for oxygen concentrator', 'urgent oxygen supply'] fq=None
+run2 diff: {}  needs=['power for oxygen concentrator', 'urgent battery backup'] fq=None
+
+### judge 0.8 / 0.9
+MSG: sorry typing fast, my husband is on a ventilator at night, the machine is beeping low battery, power gone since morning, we are on Erlensteig, i think number 9 or 11, third floor, i cant remember exactly, what do we do??
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Erlensteig 9 or 11, third floor", "people_count": 1, "vulnerable_groups": ["medical_device"], "needs": ["power for ventilator", "urgent medical support"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Can you confirm the exact house number on Erlensteig and a phone number we can call you back on?", "language": "en"}
+run1 diff: {"address": "Erlensteig 9 oder 11, 3. Stock (genaue Nummer unklar)", "people_count": 2}  needs=['power for ventilator', 'urgent battery backup'] fq=Welche Hausnummer ist es genau – 9 oder 11?
+run2 diff: {"address": "Erlensteig, 9 oder 11 (ungenau), 3. Etage", "people_count": 2}  needs=['power for ventilator', 'urgent battery backup'] fq=Can you confirm the exact house number on Erlensteig right now?
+
+### judge 0.9 / 0.8
+MSG: Note from door-to-door helper: elderly gentleman on Birkenpforte 4, ground floor, home dialysis machine, no power since last night, says machine can run a few more hours on battery. He is alone, 81 years old. He can be reached at his flat, no phone. Neighbour reported this to me.
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": "Birkenpforte 4, ground floor", "people_count": 1, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for home dialysis machine", "urgent medical support"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['power for home dialysis machine', 'welfare check'] fq=None
+run2 diff: {"contact": "flat at Birkenpforte 4, ground floor (no phone)"}  needs=['power for home dialysis machine', 'welfare check'] fq=None
+
+### judge 0.8 / 0.8
+MSG: my neighbours oxygen machine is dying, no power 2 days, she is home alone, please help
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": null, "people_count": 1, "vulnerable_groups": ["medical_device"], "needs": ["power for oxygen concentrator", "urgent medical support"], "contact": null, "next_action": "ask_followup", "follow_up_question": "What is your neighbour's address and a phone number where we can reach you?", "language": "en"}
+run1 diff: {"vulnerable_groups": ["elderly", "medical_device"]}  needs=['power for oxygen concentrator', 'welfare check'] fq=What is her address?
+run2 diff: {"vulnerable_groups": ["elderly", "medical_device"]}  needs=['power for oxygen concentrator', 'welfare check'] fq=What is your neighbour's address so we can send help?
+
+### judge 0.9 / 0.9
+MSG: Brauche dringend hilfe mein insuln muss gekühlt werden strom schon 2 tage weg wohn im Ahornring
+REF: {"category": "supplies", "urgency": "high", "address": "Ahornring", "people_count": 1, "vulnerable_groups": [], "needs": ["cooling for insulin"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie lautet Ihre Hausnummer im Ahornring?", "language": "de"}
+run1 diff: {"people_count": null}  needs=['cooling for insulin', 'power or ice packs'] fq=Wie lautet Ihre Hausnummer im Ahornring?
+run2 diff: {"people_count": null}  needs=cooling for insulin fq=Wie lautet Ihre Hausnummer im Ahornring?
+
+### judge 1.0 / 0.9
+MSG: Also ich war gerade bei meiner Nachbarin, Frau Berger, im Ulmensteig 22, Erdgeschoss. Sie sagt mir, ihr Insulin im Kühlschrank ist schon lauwarm, sie traut sich aber nicht raus wegen dem Glatteis. Sie ist 81, ich glaube sie braucht jemanden, der ihr hilft, oder vielleicht Kühlakkus. Ich kann sie gern anrufen, Nummer von mir ist 0163 44592087.
+REF: {"category": "supplies", "urgency": "high", "address": "Ulmensteig 22, Erdgeschoss", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["cooling for insulin", "help getting supplies"], "contact": "0163 44592087", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['cooling for insulin', 'help getting insulin or supplies delivered'] fq=None
+run2 diff: {}  needs=['cooling for insulin', 'help with icy conditions outside'] fq=None
+
+### judge 0.9 / 0.9
+MSG: mein vater ist auf sauerstoff angewiesen, der konzentrator hat keine batterie mehr, er wird jetzt schon ganz blau im gesicht, bitte schnell kommen, ich weiss nicht was ich tun soll
+REF: {"category": "power_dependent_device", "urgency": "critical", "address": null, "people_count": null, "vulnerable_groups": ["elderly", "medical_device"], "needs": ["power for oxygen concentrator", "immediate medical support"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie lautet die Adresse, an der sich Ihr Vater gerade befindet?", "language": "de"}
+run1 diff: {"people_count": 1}  needs=['power for oxygen concentrator', 'urgent medical help'] fq=Wie lautet die genaue Adresse (Straße, Hausnummer, Etage), unter der Ihr Vater zu finden ist?
+run2 diff: {"people_count": 1}  needs=['power for oxygen concentrator', 'urgent medical help'] fq=Wo genau ist Ihr Vater (Adresse und Etage)?
+
+### judge 1.0 / 0.9
+MSG: hallo, ich bins wieder, die nachbarin vom 2. stock, frau brandt. die ist 84 und ganz allein, heizung läuft nicht, das telefon geht nicht mehr, ich hab sie heute früh noch gesehen aber jetzt bekomm ich sie nicht mehr zu fassen. ich hab leider keine genaue adresse, sie wohnt irgendwo hier im haus bei mir
+REF: {"category": "vulnerable_person", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check", "warm shelter"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Wie ist der Name der Straße und die Hausnummer des Gebäudes?", "language": "de"}
+run1 diff: {}  needs=['welfare check', 'warm shelter', 'heating'] fq=Wie lautet Ihre genaue Adresse (Straße, Hausnummer und Etage), damit wir zu Frau Brandt schicken können?
+run2 diff: {}  needs=['welfare check', 'heating'] fq=Wie lautet die genaue Adresse und die Wohnungstür von Frau Brandt?
+
+### judge 0.9 / 0.8
+MSG: meine schwester hat einen epileptischen anfall gehabt, sie ist jetzt wieder wach aber sehr verwirrt, ihre pflegebetten lassen sich ohne strom nicht verstellen, sie liegt auf dem boden und wir kriegen sie nicht hoch. bitte helfen sie uns
+REF: {"category": "medical_emergency", "urgency": "high", "address": null, "people_count": 1, "vulnerable_groups": ["disabled"], "needs": ["medical assessment", "help lifting person"], "contact": null, "next_action": "ask_followup", "follow_up_question": "An welcher Adresse befindet sich Ihre Schwester?", "language": "de"}
+run1 diff: {"urgency": "critical"}  needs=['medical attention after seizure', 'help lifting person from floor', 'power for adjustable care bed'] fq=Wie ist Ihre genaue Adresse (Straße, Hausnummer, Etage)?
+run2 diff: {"category": "evacuation_help", "people_count": null}  needs=['help lifting person from floor', 'power for care bed', 'medical assessment after seizure'] fq=Wie ist Ihre genaue Adresse (Straße, Hausnummer, Etage), damit wir Hilfe zu Ihnen schicken können?
+
+### judge 0.8 / 0.8
+MSG: insulin kühlschrank leer, brauche dringend eis
+REF: {"category": "supplies", "urgency": "high", "address": null, "people_count": null, "vulnerable_groups": [], "needs": ["cooling for insulin"], "contact": null, "next_action": "refer_to_resource", "follow_up_question": null, "language": "de"}
+run1 diff: {"next_action": "ask_followup"}  needs=['cooling for insulin', 'ice or cool packs'] fq=Wo befinden Sie sich gerade (Adresse oder Straße)?
+run2 diff: {"next_action": "ask_followup"}  needs=['cooling for insulin', 'ice or cool packs'] fq=Wo befinden Sie sich gerade (Adresse oder Ort), damit wir Ihnen Eis oder Kühlakkus bringen können?
+
+### judge 0.9 / 0.9
+MSG: Also ich hab jetzt gehört die Brücke am Kastanienboulevard is gesperrt wegen Hochwasser – stimmt das? Und welche Straßen sind sonst noch dicht? Ich muss morgen früh arbeiten.
+REF: {"category": "information", "urgency": "low", "address": null, "people_count": 1, "vulnerable_groups": [], "needs": ["information on road and bridge closures"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"people_count": null}  needs=['road closure information'] fq=None
+run2 diff: {"people_count": null}  needs=['information on road closures due to flooding'] fq=None
+
+### judge 0.8 / 0.6
+MSG: Hi, I heard the city hospital's computer systems are down. Does the emergency department at the hospital still take walk-in patients, or should we go somewhere else? My husband cut his hand badly but it's not life-threatening. We're at home, no rush.
+REF: {"category": "information", "urgency": "low", "address": null, "people_count": null, "vulnerable_groups": [], "needs": ["info on emergency department access"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"urgency": "medium", "people_count": 2}  needs=['information on emergency department availability', 'wound care for cut hand'] fq=None
+run2 diff: {"category": "medical_emergency", "urgency": "medium", "people_count": 1}  needs=['treatment for hand wound', 'info on open emergency department'] fq=None
+
+### judge 0.9 / 1.0
+MSG: Hello, I'm calling on behalf of my elderly mother. She has a routine cardiology appointment tomorrow at the city clinic, but we heard their scheduling systems are offline. Can you tell me whether the appointment will still happen, or who we should contact? We just need information, she is fine at home.
+REF: {"category": "information", "urgency": "low", "address": null, "people_count": null, "vulnerable_groups": ["elderly"], "needs": ["info on clinic appointment status"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "en"}
+run1 diff: {"people_count": 1}  needs=['clinic appointment status', 'contact info for clinic'] fq=None
+run2 diff: {}  needs=['clinic appointment status', 'contact info for scheduling'] fq=None
+
+### judge 1.0 / 0.9
+MSG: mein sohn 8 jahre ist nach dem schulbus nicht nach hause gekommen, strom ist ja überall aus und ich konnte ihn nicht anrufen, wir wohnen falkenweg, er hat blaue jacke und roten rucksack, ich fahre jetzt los ihn zu suchen, bitte helft
+REF: {"category": "missing_person", "urgency": "high", "address": "Falkenweg", "people_count": 1, "vulnerable_groups": ["child"], "needs": ["search for missing child"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Welche Hausnummer am Falkenweg und Ihre Rückrufnummer, falls wir Ihren Sohn finden?", "language": "de"}
+run1 diff: {}  needs=['locate missing child', 'search assistance'] fq=Wie lautet Ihre vollständige Adresse mit Hausnummer am Falkenweg?
+run2 diff: {}  needs=['find missing child', 'search assistance'] fq=Wie lautet die vollständige Adresse mit Hausnummer am Falkenweg, und wo genau ist er zuletzt gesehen worden?
+
+### judge 0.9 / 0.9
+MSG: Also ich war grad bei meiner Tante im Viertel, Tür zu, drinnen Licht aus, wie überall ja. Die Nachbarin sagt, sie hat sie seit dem ersten Blackout-Tag nicht mehr gesehen, also über 24 Stunden. Sie ist 74, läuft aber sonst noch gut, nur hört sie kaum was, wenn man klingelt hört sie das oft nicht. Ich hab leider keine Schlüssel. Adresse: Am Rosenhain 9. Man kann mich erreichen unter 0151 22987640.
+REF: {"category": "missing_person", "urgency": "high", "address": "Am Rosenhain 9", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["welfare check"], "contact": "0151 22987640", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"category": "vulnerable_person"}  needs=['welfare check'] fq=None
+run2 diff: {"category": "vulnerable_person"}  needs=['welfare check', 'access to flat without keys'] fq=None
+
+### judge 0.9 / 0.9
+MSG: unsere tochter (12) ist gestern mittag zur freundin gelaufen, sollte um 18 wieder da sein, nie angekommen. handy leer weil sie es nicht laden konnte im blackout. freundin hat sie auch nicht gesehen. wir sind völlig fertig. wohnen Eichhörnchensteig 31, 1. OG, nummer 0160 77812345
+REF: {"category": "missing_person", "urgency": "high", "address": "Eichhörnchensteig 31, 1. OG", "people_count": 1, "vulnerable_groups": ["child"], "needs": ["search for missing child"], "contact": "0160 77812345", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"people_count": null}  needs=['search for missing child', 'contact tracing of last known route'] fq=None
+run2 diff: {"people_count": null}  needs=['search for missing child', 'contact tracing last known route'] fq=None
+
+### judge 0.9 / 0.9
+MSG: Können Sie mir sagen, ob die Apotheken in der Lindenstraße heute trotz der Hitzewarnung geöffnet haben? Ich würde gern vorbeigehen, um etwas gegen Kopfschmerzen zu holen.
+REF: {"category": "information", "urgency": "low", "address": null, "people_count": 1, "vulnerable_groups": [], "needs": ["information on pharmacy opening hours"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"people_count": null}  needs=['pharmacy opening hours', 'headache medication'] fq=None
+run2 diff: {"people_count": null}  needs=['pharmacy opening hours'] fq=None
+
+### judge 0.9 / 0.9
+MSG: Hi, kurze Frage von mir: Fahren die Busse in der Stadt heute regular oder gibt's wegen der Hitze Ausfälle? Wär gut zu wissen bevor ich losgeh.
+REF: {"category": "information", "urgency": "low", "address": null, "people_count": 1, "vulnerable_groups": [], "needs": ["information on bus service status"], "contact": null, "next_action": "info_only", "follow_up_question": null, "language": "de"}
+run1 diff: {"people_count": null}  needs=['bus schedule information'] fq=None
+run2 diff: {"people_count": null}  needs=['bus schedule information'] fq=None
+
+### judge 0.8 / 0.8
+MSG: neighbour here, the old man in the flat below me cant get out, hes bedridden and his room is like an oven, i think hes getting confused from the heat, dont know his exact flat number, its on Akazienallee, second building from the corner, i can be reached 0176 2290 8814
+REF: {"category": "evacuation_help", "urgency": "critical", "address": "Akazienallee", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["help leaving the flat", "cooling"], "contact": "0176 2290 8814", "next_action": "ask_followup", "follow_up_question": "What is the house number and flat number where the man lives?", "language": "en"}
+run1 diff: {"urgency": "high", "address": "Akazienallee, second building from the corner", "vulnerable_groups": ["elderly", "disabled"]}  needs=['cooling and heat relief', 'help leaving the flat', 'medical assessment for confusion'] fq=What is the house number of the building on Akazienallee?
+run2 diff: {"urgency": "high", "address": "Akazienallee, second building from the corner", "vulnerable_groups": ["elderly", "disabled"]}  needs=['help leaving the flat', 'cooling'] fq=What is the house number of the building?
+
+### judge 1.0 / 0.9
+MSG: I'm writing for my sister, she uses a wheelchair and her care lift stopped working in the heat. She's alone in her flat and can't get down the stairs to the cooling room at the school. Weidenstrasse 22, ground floor flat left. Her number is 0157 8842 0093.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Weidenstrasse 22, ground floor flat left", "people_count": 1, "vulnerable_groups": ["disabled"], "needs": ["help leaving the flat", "transport to cooling room"], "contact": "0157 8842 0093", "next_action": "dispatch_now", "follow_up_question": null, "language": "en"}
+run1 diff: {}  needs=['help getting to cooling room', 'cooling from heat'] fq=None
+run2 diff: {}  needs=['help getting to cooling room', 'heat relief', 'care lift repair'] fq=None
+
+### judge 0.9 / 1.0
+MSG: Elderly couple stuck upstairs, too weak for stairs in this heat.
+REF: {"category": "evacuation_help", "urgency": "high", "address": null, "people_count": 2, "vulnerable_groups": ["elderly"], "needs": ["help leaving the flat", "cooling"], "contact": null, "next_action": "ask_followup", "follow_up_question": "Where exactly are the couple located (street and house number)?", "language": "en"}
+run1 diff: {"vulnerable_groups": ["elderly", "disabled"]}  needs=['help leaving the flat', 'cooling'] fq=What is your address (street, house number, and floor)?
+run2 diff: {}  needs=['help leaving the flat', 'cooling'] fq=What is your address (street, house number, and floor)?
+
+### judge 0.9 / 0.9
+MSG: also ich war grad bei meiner nachbarin, sie liegt im flur und antwortet nicht mehr, sie atmet noch ganz schwach glaub ich, ich hab sie so vorgefunden, bitte schnell kommen, sie ist ganz kalt und blass. ich bin bei ihr, am Lindenweg 17, ich warte hier
+REF: {"category": "medical_emergency", "urgency": "critical", "address": "Lindenweg 17", "people_count": 1, "vulnerable_groups": [], "needs": ["immediate medical help", "unconscious person needs assessment"], "contact": null, "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {"vulnerable_groups": ["elderly"]}  needs=['immediate medical help', 'resuscitation support'] fq=None
+run2 diff: {"vulnerable_groups": ["elderly"]}  needs=['immediate medical help', 'unconscious neighbor barely breathing'] fq=None
+
+### judge 0.8 / 0.9
+MSG: Wegen der Evakuierung wegen der Bombe: Ich kümmer mich um eine Frau im Rollstuhl, sie wohnt irgendwo in der Kastanienallee, Hausnummer weiß ich nicht mehr genau, 3 oder 5 glaub ich. Sie ist allein und kommt nicht weg. Ich bin beruflich unterwegs, Sie können mich erreichen unter 0163 5578412.
+REF: {"category": "evacuation_help", "urgency": "high", "address": "Kastanienallee", "people_count": 1, "vulnerable_groups": ["disabled"], "needs": ["help leaving the flat", "wheelchair transport"], "contact": "0163 5578412", "next_action": "ask_followup", "follow_up_question": "Können Sie die genaue Hausnummer und Etage der Frau in der Kastanienallee herausfinden?", "language": "de"}
+run1 diff: {"address": "Kastanienallee 3 oder 5"}  needs=['help leaving the flat', 'evacuation assistance'] fq=Können Sie die genaue Hausnummer und die Etage der Frau in der Kastanienallee herausfinden?
+run2 diff: {"address": "Kastanienallee, Hausnummer 3 oder 5"}  needs=['help leaving the flat', 'evacuation support'] fq=Können Sie die genaue Hausnummer und das Stockwerk der Frau in der Kastanienallee herausfinden?
+
+### judge 1.0 / 0.9
+MSG: Mein Vater hat starke Schmerzen in der Brust und schwitzt so komisch, er ist 74. Wir sind in der Birkenstraße 22, Erdgeschoss. Bitte schicken Sie einen Krankenwagen, er sagt es wird schlimmer. Ich bin seine Tochter, Handy 0176 33904587.
+REF: {"category": "medical_emergency", "urgency": "critical", "address": "Birkenstraße 22, Erdgeschoss", "people_count": 1, "vulnerable_groups": ["elderly"], "needs": ["immediate medical help", "chest pain assessment"], "contact": "0176 33904587", "next_action": "dispatch_now", "follow_up_question": null, "language": "de"}
+run1 diff: {}  needs=['emergency medical help for chest pain', 'ambulance dispatch'] fq=None
+run2 diff: {"people_count": 2}  needs=['ambulance for chest pain', 'urgent medical help'] fq=None
+
+FIELD MISS COUNTS (rows, either run): [('address', 30), ('people_count', 28), ('category', 18), ('vulnerable_groups', 13), ('urgency', 12), ('next_action', 6), ('contact', 3), ('language', 2)]

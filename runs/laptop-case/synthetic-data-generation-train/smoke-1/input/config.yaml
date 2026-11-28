@@ -1,0 +1,54 @@
+# Workstream A: laptop case extractor. Second run: datasets/laptop-case/config-2b.yaml
+base:
+  task: question-answering
+  student_model_name: Qwen3.5-4B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  llm_num_parallel_requests: 32
+tuning:
+  num_train_epochs: 2
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002          # written as 0.0002: YAML reads "2e-4" as a string
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  train_generation_target: 128   # smoke
+  output_is_json: true
+  validation_instructions: >-
+    Re-derive the answer from the message yourself before reading it. Reject the example if:
+    (1) address or contact is not copied from the message, or is filled when the message does not give it;
+    (2) urgency breaks the definitions in the task description, especially a life-support device,
+    unconscious person, gas smell indoors or trapped person not marked critical;
+    (3) category breaks the definitions or the order rule when several categories fit;
+    (4) next_action breaks the rules, especially dispatch_now with a null address or an address without a house number;
+    (5) a need, person count or vulnerable group is invented;
+    (6) follow_up_question is set when next_action is not ask_followup, is missing when it is, or is not in the message's language;
+    (7) the message names its own category or urgency;
+    (8) the answer is not exactly the JSON object with the 10 keys. Accept otherwise.
+  mutators:
+    - name: incident
+      values:
+        - "a request made during a multi-day blackout in winter"
+        - "a request made during a flood or heavy rain"
+        - "a request made during or after a severe storm"
+        - "a request made during an evacuation for a bomb disposal"
+        - "a request made during a heatwave"
+        - "a request made during an outage of local government and hospital IT"
+      target_distribution: [3, 2, 1.5, 1.5, 1.5, 0.5]
+    - name: scenario
+      values:
+        - "a message about a person whose oxygen concentrator, ventilator or other life-support device is running out of power"
+        - "a message about a medical emergency such as an unconscious person, a fall, chest pain or severe bleeding"
+        - "a message about an elderly, disabled or isolated person who has not been seen or cannot be reached"
+        - "a message about a person who cannot leave their home on their own"
+        - "a message about medicine that must stay cold, such as insulin"
+        - "a family or person who needs a warm, cool or dry place to stay"
+        - "a report of a hazard such as a gas smell, water coming in, a fallen tree or a downed power line"
+        - "a request for water, food, baby formula, candles or a way to charge a phone"
+        - "a report of a missing person or a child separated from their family"
+        - "a question asking only for information"
+        - "an urgent message that does not give the address or location"
+      target_distribution: [3, 2, 2, 1.5, 1.5, 2, 1.5, 2, 1, 1.5, 2]
+    - name: language
+      values: ["written in German", "written in English"]
+      target_distribution: [2, 1]
