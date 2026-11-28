@@ -1,0 +1,116 @@
+2026-11-28 18:09:56Z WARNING  test: 132 rows got the job description's system prompt in place of their own (base.variable_system_prompt is false)
+2026-11-28 18:09:56Z INFO     test: 132 rows give 132 turn-by-turn examples.
+2026/11/28 18:09:56 INFO mlflow.tracking.fluent: Experiment with name '421ed69b-ed28-469d-9cd0-9cd7d32e7e9e' does not exist. Creating a new experiment.
+2026-11-28 18:09:56Z INFO     Dedup: 0 unique traces
+2026-11-28 18:09:56Z WARNING  The dataset has no traces, generating without context.
+2026-11-28 18:09:56Z INFO     Generating 1500 synthetic train rows for question-answering from 0 examples and 0 context traces; 0 traces remain in the dataset.
+2026-11-28 18:09:56Z INFO     Storing intermediate base/valid generation batches in /tmp/tmpigvj_egm/output/intermediate
+2026-11-28 18:09:56Z WARNING  Initializing SeedExamplesBlock, but no seed data was provided and nothing will be rendered.
+2026-11-28 18:10:27Z INFO     Synthetic example LLM validation: 45/48 accepted
+2026-11-28 18:10:27Z INFO     Iteration 0, generated 45 examples.
+2026-11-28 18:10:47Z INFO     Synthetic example LLM validation: 39/51 accepted
+2026-11-28 18:10:47Z INFO     Iteration 1, generated 84 examples.
+2026-11-28 18:11:04Z INFO     Synthetic example LLM validation: 20/27 accepted
+2026-11-28 18:11:04Z INFO     Iteration 2, generated 104 examples.
+2026-11-28 18:11:29Z INFO     Synthetic example LLM validation: 60/71 accepted
+2026-11-28 18:11:29Z INFO     Iteration 3, generated 164 examples.
+2026-11-28 18:11:45Z INFO     Synthetic example LLM validation: 29/36 accepted
+2026-11-28 18:11:45Z INFO     Iteration 4, generated 193 examples.
+2026-11-28 18:12:05Z INFO     Synthetic example LLM validation: 32/36 accepted
+2026-11-28 18:12:05Z INFO     Iteration 5, generated 225 examples.
+2026-11-28 18:12:29Z INFO     Synthetic example LLM validation: 38/47 accepted
+2026-11-28 18:12:29Z INFO     Iteration 6, generated 263 examples.
+2026-11-28 18:12:49Z INFO     Synthetic example LLM validation: 28/35 accepted
+2026-11-28 18:12:49Z INFO     Iteration 7, generated 291 examples.
+2026-11-28 18:13:09Z INFO     Synthetic example LLM validation: 18/24 accepted
+2026-11-28 18:13:09Z INFO     Iteration 8, generated 309 examples.
+2026-11-28 18:13:28Z INFO     Synthetic example LLM validation: 30/40 accepted
+2026-11-28 18:13:28Z INFO     Iteration 9, generated 339 examples.
+2026-11-28 18:13:46Z INFO     Synthetic example LLM validation: 32/36 accepted
+2026-11-28 18:13:46Z INFO     Iteration 10, generated 371 examples.
+2026-11-28 18:14:08Z INFO     Synthetic example LLM validation: 60/72 accepted
+2026-11-28 18:14:08Z INFO     Iteration 11, generated 431 examples.
+2026-11-28 18:14:29Z INFO     Synthetic example LLM validation: 20/25 accepted
+2026-11-28 18:14:29Z INFO     Iteration 12, generated 451 examples.
+2026-11-28 18:14:49Z INFO     Synthetic example LLM validation: 28/39 accepted
+2026-11-28 18:14:49Z INFO     Iteration 13, generated 479 examples.
+2026-11-28 18:15:06Z INFO     Synthetic example LLM validation: 30/34 accepted
+2026-11-28 18:15:06Z INFO     Iteration 14, generated 509 examples.
+2026-11-28 18:15:25Z INFO     Synthetic example LLM validation: 26/32 accepted
+2026-11-28 18:15:25Z INFO     Iteration 15, generated 535 examples.
+2026-11-28 18:15:44Z INFO     Synthetic example LLM validation: 42/54 accepted
+2026-11-28 18:15:44Z INFO     Iteration 16, generated 577 examples.
+2026-11-28 18:16:01Z INFO     Synthetic example LLM validation: 18/20 accepted
+2026-11-28 18:16:01Z INFO     Iteration 17, generated 595 examples.
+2026-11-28 18:16:20Z INFO     Synthetic example LLM validation: 13/20 accepted
+2026-11-28 18:16:20Z INFO     Iteration 18, generated 608 examples.
+2026-11-28 18:16:40Z INFO     Synthetic example LLM validation: 49/64 accepted
+2026-11-28 18:16:40Z INFO     Iteration 19, generated 657 examples.
+2026-11-28 18:16:55Z INFO     Synthetic example LLM validation: 24/28 accepted
+2026-11-28 18:16:55Z INFO     Iteration 20, generated 681 examples.
+2026-11-28 18:17:15Z INFO     Synthetic example LLM validation: 13/16 accepted
+2026-11-28 18:17:15Z INFO     Iteration 21, generated 694 examples.
+2026-11-28 18:17:36Z INFO     Synthetic example LLM validation: 44/52 accepted
+2026-11-28 18:17:36Z INFO     Iteration 22, generated 738 examples.
+2026-11-28 18:17:50Z INFO     Synthetic example LLM validation: 26/32 accepted
+2026-11-28 18:17:50Z INFO     Iteration 23, generated 764 examples.
+2026-11-28 18:18:12Z INFO     Synthetic example LLM validation: 22/24 accepted
+2026-11-28 18:18:12Z INFO     Iteration 24, generated 786 examples.
+2026-11-28 18:18:32Z INFO     Synthetic example LLM validation: 35/44 accepted
+2026-11-28 18:18:32Z INFO     Iteration 25, generated 821 examples.
+2026-11-28 18:18:49Z INFO     Synthetic example LLM validation: 23/27 accepted
+2026-11-28 18:18:49Z INFO     Iteration 26, generated 844 examples.
+2026-11-28 18:19:14Z INFO     Synthetic example LLM validation: 31/35 accepted
+2026-11-28 18:19:14Z INFO     Iteration 27, generated 875 examples.
+2026-11-28 18:19:31Z INFO     Synthetic example LLM validation: 24/27 accepted
+2026-11-28 18:19:31Z INFO     Iteration 28, generated 899 examples.
+2026-11-28 18:19:47Z INFO     Synthetic example LLM validation: 24/28 accepted
+2026-11-28 18:19:47Z INFO     Iteration 29, generated 923 examples.
+2026-11-28 18:20:07Z INFO     Synthetic example LLM validation: 29/35 accepted
+2026-11-28 18:20:07Z INFO     Iteration 30, generated 952 examples.
+2026-11-28 18:20:25Z INFO     Synthetic example LLM validation: 37/52 accepted
+2026-11-28 18:20:26Z INFO     Iteration 31, generated 989 examples.
+2026-11-28 18:20:44Z INFO     Synthetic example LLM validation: 23/29 accepted
+2026-11-28 18:20:44Z INFO     Iteration 32, generated 1012 examples.
+2026-11-28 18:24:30Z INFO     Synthetic example LLM validation: 25/32 accepted
+2026-11-28 18:24:30Z INFO     Iteration 33, generated 1037 examples.
+2026-11-28 18:24:49Z INFO     Synthetic example LLM validation: 32/36 accepted
+2026-11-28 18:24:49Z INFO     Iteration 34, generated 1069 examples.
+2026-11-28 18:25:11Z INFO     Synthetic example LLM validation: 25/40 accepted
+2026-11-28 18:25:11Z INFO     Iteration 35, generated 1094 examples.
+2026-11-28 18:25:28Z INFO     Synthetic example LLM validation: 26/31 accepted
+2026-11-28 18:25:28Z INFO     Iteration 36, generated 1120 examples.
+2026-11-28 18:26:06Z INFO     Synthetic example LLM validation: 32/43 accepted
+2026-11-28 18:26:06Z INFO     Iteration 37, generated 1152 examples.
+2026-11-28 18:26:27Z INFO     Synthetic example LLM validation: 24/32 accepted
+2026-11-28 18:26:27Z INFO     Iteration 38, generated 1176 examples.
+2026-11-28 18:26:45Z INFO     Synthetic example LLM validation: 25/31 accepted
+2026-11-28 18:26:45Z INFO     Iteration 39, generated 1201 examples.
+2026-11-28 18:27:12Z INFO     Synthetic example LLM validation: 30/36 accepted
+2026-11-28 18:27:12Z INFO     Iteration 40, generated 1231 examples.
+2026-11-28 18:27:28Z INFO     Synthetic example LLM validation: 28/40 accepted
+2026-11-28 18:27:28Z INFO     Iteration 41, generated 1259 examples.
+2026-11-28 18:27:50Z INFO     Synthetic example LLM validation: 22/36 accepted
+2026-11-28 18:27:50Z INFO     Iteration 42, generated 1281 examples.
+2026-11-28 18:28:14Z INFO     Synthetic example LLM validation: 25/36 accepted
+2026-11-28 18:28:14Z INFO     Iteration 43, generated 1306 examples.
+2026-11-28 18:28:35Z INFO     Synthetic example LLM validation: 30/36 accepted
+2026-11-28 18:28:35Z INFO     Iteration 44, generated 1336 examples.
+2026-11-28 18:28:51Z INFO     Synthetic example LLM validation: 22/26 accepted
+2026-11-28 18:28:51Z INFO     Iteration 45, generated 1358 examples.
+2026-11-28 18:29:08Z INFO     Synthetic example LLM validation: 29/44 accepted
+2026-11-28 18:29:08Z INFO     Iteration 46, generated 1387 examples.
+2026-11-28 18:29:41Z INFO     Synthetic example LLM validation: 25/36 accepted
+2026-11-28 18:29:41Z INFO     Iteration 47, generated 1412 examples.
+2026-11-28 18:30:00Z INFO     Synthetic example LLM validation: 42/52 accepted
+2026-11-28 18:30:00Z INFO     Iteration 48, generated 1454 examples.
+2026-11-28 18:30:17Z INFO     Synthetic example LLM validation: 19/28 accepted
+2026-11-28 18:30:17Z INFO     Iteration 49, generated 1473 examples.
+2026-11-28 18:30:38Z INFO     Synthetic example LLM validation: 21/28 accepted
+2026-11-28 18:30:38Z INFO     Iteration 50, generated 1494 examples.
+2026-11-28 18:30:56Z INFO     Synthetic example LLM validation: 22/28 accepted
+2026-11-28 18:30:56Z INFO     Iteration 51, generated 1516 examples.
+2026-11-28 18:30:56Z INFO     Synthetic data generation complete.
+/usr/local/lib/python3.13/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+

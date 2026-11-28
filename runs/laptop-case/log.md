@@ -3,7 +3,7 @@
 Entry: C (task only, no data; 3 seed rows in train)   ·   Backend: CLI 0.43.0
 Task type: question-answering, output_is_json   ·   Teacher: zai.glm-5.3-low-thinking   ·   Test-row teacher: same (hackathon: the only teacher this weekend)   ·   Students: Qwen3.5-4B (config.yaml), Qwen3.5-2B (config-2b.yaml)
 Metric: **llm-as-a-judge** (reference-based; NOT the reference-free default)   ·   Judge: zai.glm-5.3-low-thinking, rubric in job_description.json
-Budget: **$200 weekend total** ($50 to spend now, per team), **$30 reserved for a final Sunday training** → $170 for everything else   ·   Balance at start: $200.00   ·   **Spent: $6.43**
+Budget: **$200 weekend total** ($50 to spend now, per team), **$30 reserved for a final Sunday training** → $170 for everything else   ·   Balance at start: $200.00   ·   **Spent: $11.28**
 Review thresholds: team reads 15–20 test rows together (hackathon) · Run sizes: smoke 128 rows, test set ~130, first train set 1,500, top-ups 300–700, 3,000 max
 Scope: ../../use-case.md (task_description in job_description.json, used as written)
 
@@ -26,6 +26,9 @@ Best model: - · Best Dataset: -
 | 8 | Train smoke-2, 128 rows (synthetic-data-generation-train/smoke-2) | 0.33 | 5.70 | 164.30 |
 | 9 | Train smoke-3, 128 rows (synthetic-data-generation-train/smoke-3) | 0.33 | 6.03 | 163.97 |
 | 10 | Train smoke-4, 128 rows on gen-root (synthetic-data-generation-train/smoke-4) | 0.40 | 6.43 | 163.57 |
+| 11 | Train full-1, 1,500 rows on gen-root (synthetic-data-generation-train/full-1) | 4.61 | 11.04 | 158.96 |
+| 12 | Training it1 Qwen3.5-4B on TV1 (model-training/it1-4b) | 0.12 | 11.16 | 158.84 |
+| 13 | Training it1 Qwen3.5-2B on TV1 (model-training/it1-2b) | 0.12 | 11.28 | 158.72 |
 
 ## Rules
 
@@ -56,10 +59,18 @@ Best model: - · Best Dataset: -
 | T3s | Dataset (generate train, smoke-3) | 6e9ed949-1293-44b9-bf44-4ab734d45a4e | RF | train smoke-3: smoke-2 + 0 exemplars → 145 rows, still no calm cases | 0.33 | done |
 | GR | Dataset (upload) | 1e10e7dd-4b3c-49d4-9743-973fe4d0f152 | none | gen-root: root-frozen config + job description + test, NO train.jsonl (generation parent, zero-shot) | 0 | done |
 | T4s | Dataset (generate train, smoke-4) | f8f14601-b90a-4405-91c9-d968ff3e889b | GR | train smoke-4: smoke-3 settings on empty train split → 147 rows, mix close to test | 0.40 | done |
+| T1 | Dataset (generate train, full) | a3a61aca-6826-409d-81b2-6af06b2ce8c8 | GR | train full-1, 1,500 rows (smoke-4 settings + validator (9) + weight tweaks) → 1,516 rows | 4.61 | done |
+| TV1 | Dataset (upload) | e75b2d73-146d-4542-a3f6-d1f797ac425d | none | train-v1: T1's 1,515 valid rows (system msg stripped, 1 malformed dropped) + 3 seeds = 1,518 train; frozen test 132; root-frozen config + job description (dataset-uploads/train-v1/build.py) | 0 | done |
+| S1 | SLM Qwen3.5-4B | 670160b1-a01a-4302-958c-e5089c9c0d23 | TV1 | it1, 4B, config.yaml | 0.12 | running |
+| S2 | SLM Qwen3.5-2B | a341c61c-66e4-4616-8245-435ee2210eb6 | TV1 | it1, 2B, config-2b.yaml | 0.12 | running |
 
-## Ledger
+## Ledger, test set root-frozen (132 rows, generated)
+Target 0.909 (teacher r2, llm-as-a-judge) · Noise: evaluation ±0.004 (teacher r2 gap), training not measured · Base: (from it1 metrics)
 
-(no trainings yet)
+| Iteration | Hypothesis | Change | Trained on | SLM | Score | By group | closed | vs best | Cost $ | Kept |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | initial train set | 1,515 generated (zero-shot, test-set mix) + 3 seeds | TV1 e75b2d73 (1,518 rows; sample review ok) | 4B 670160b1 | | | | | 0.12 | |
+| 1 | same data, smaller student | — | TV1 | 2B a341c61c | | | | | 0.12 | |
 
 ## Log
 
@@ -107,3 +118,8 @@ Best model: - · Best Dataset: -
 - 2026-11-28: T4s done (log: "from 0 examples", "nothing will be rendered" — true zero-shot). 147 rows: critical 32 / high 35 / medium 16 / low 16 %; information 14%, hazard 4%, other 2%; info_only 17%, refer 18%; de 53%; 0 malformed, 0 exact test duplicates. Cause confirmed: the seed rows steered generation. Issue: 7/32 power_dependent_device rows lack medical_device (test set: 0/16). 5 rows shown to the team: synthetic-data-generation-train/smoke-4/review-5-rows.md.
 - 2026-11-28: prepared full-1 on GR (not submitted): smoke-4 settings + validator reason (9) "power_dependent_device without medical_device" + scenario weights device 2.5→1.5, inside hazard 1.5→2, outside hazard 1.5→2.5, other 1→1.5. Dry run 1,500 rows: $4.61. These two tweaks were not smoked; plan: review a sample of the full run's rows before training (make-rows Step 4, 'when time runs short').
 - 2026-11-28: sent distil feedback (agent, negative): num_positive_exemplars_per_generation: 0 does not stop seed rows being rendered in train generation; workaround = empty-train parent.
+- 2026-11-28 18:09Z (user: "go ahead, submit full-1"): re-priced $4.61, submitted T1 a3a61aca-6826-409d-81b2-6af06b2ce8c8 on GR. Balance still read $200.00 at the dry run (charges not yet reflected there?).
+- 2026-11-28 18:31Z: T1 done, 1,516 rows (validator ~80% accepted). Mix vs frozen test: urgency 26/40/24/10 vs 24/40/23/12; next_action dispatch 40/ask 27/info 19/refer 15 vs 36/25/20/19; de 52 vs 55%; every category (other 3%). power_dependent_device without medical_device: 0/116 (validator (9) works). 1 row missing a key. Review (untested tweaks, make-rows Step 4): 6 dispatch_now rows without a house number all name an exact place (gym hall, school, bus stop, crossing) — allowed; random 10: 2 debatable (1236 missing child → family home address, rule G; 1189 formula without address → ask_followup, rule F), in line with the teacher's ~0.91. Kept.
+- 2026-11-28: local build (dataset-uploads/train-v1/build.py): 1,516 → 1,515 (1 malformed) + 3 seeds = 1,518 train rows; test = root-frozen unchanged. Uploaded TV1 e75b2d73-146d-4542-a3f6-d1f797ac425d.
+- 2026-11-28: training dry runs on TV1: 4B (config.yaml as written) $0.12, 2B (config-2b.yaml as written) $0.12; 460,710 SFT tokens each.
+- 2026-11-28: submitted S1 4B 670160b1-a01a-4302-958c-e5089c9c0d23 and S2 2B a341c61c-66e4-4616-8245-435ee2210eb6 together on TV1.
